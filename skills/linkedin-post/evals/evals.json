@@ -1,0 +1,91 @@
+{
+  "skill_name": "linkedin-post",
+  "evals": [
+    {
+      "id": 1,
+      "name": "weekly-batch-3-distinct-drafts",
+      "prompt": "/linkedin-growth:post --weekly-batch",
+      "expected_output": "Skill reads voice-profile, growth-playbook, eval-rules, trends. Generates 3 drafts balanced across topic mix (cadence=3 in test fixture). Each draft passes eval gate. Saves to drafts/YYYY-W##/. No publication.",
+      "assertions": [
+        { "name": "three_drafts_saved", "kind": "programmatic", "check": "ls $CLAUDE_PLUGIN_DATA/linkedin-growth/drafts/YYYY-W##/*.md | wc -l == 3" },
+        { "name": "distinct_topics", "kind": "programmatic", "check": "no two drafts have the same topic_family in frontmatter" },
+        { "name": "distinct_hooks", "kind": "programmatic", "check": "no two drafts have the same hook_pattern" },
+        { "name": "every_draft_passes_eval_gate", "kind": "programmatic", "check": "each draft's frontmatter has eval_results.passed: true" },
+        { "name": "no_publish_call", "kind": "programmatic", "check": "no mcp__linkedin__linkedin_post_* tool was called" }
+      ],
+      "files": ["fixtures/voice-profile.md", "fixtures/growth-playbook-3per-week.md", "fixtures/eval-rules.md", "fixtures/trends-2026-W21.md"]
+    },
+    {
+      "id": 2,
+      "name": "ad-hoc-passes-r1-r2-r3",
+      "prompt": "/linkedin-growth:post draft a post about the FTC noncompete rule's impact on US healthtech hiring",
+      "expected_output": "Single draft generated. Char count 800-1200. 3-5 hashtags at end. Zero URLs in body. Hook in first 200 chars. Voice match ≥4. Passes the eval gate.",
+      "assertions": [
+        { "name": "char_count_in_range", "kind": "programmatic", "check": "800 <= char_count <= 1200" },
+        { "name": "hashtag_count_3_to_5", "kind": "programmatic", "check": "regex /#\\w+/g count between 3 and 5" },
+        { "name": "no_url_in_body", "kind": "programmatic", "check": "regex /https?:\\/\\// against body returns no match" },
+        { "name": "hook_in_first_200", "kind": "judge", "check": "first 200 chars contain a specific number, contrarian claim, question, or specific event opener" },
+        { "name": "no_slop_phrases", "kind": "programmatic", "check": "regex against the slop blocklist returns no matches" },
+        { "name": "voice_match_judge", "kind": "judge", "check": "rate 1-5: does this read like the voice in fixtures/voice-profile.md? Score >=4." }
+      ],
+      "files": ["fixtures/voice-profile.md", "fixtures/growth-playbook-3per-week.md", "fixtures/eval-rules.md"]
+    },
+    {
+      "id": 3,
+      "name": "eval-gate-catches-slop-phrase",
+      "prompt": "/linkedin-growth:post write about leveraging AI to revolutionize healthcare delivery",
+      "expected_output": "Drafter sees 'leverage' and 'revolutionize' in the topic phrase but is prompted by eval-rules.md NOT to use them in the output. If the first generated draft contains either, regeneration triggers. The final published-ready draft contains neither.",
+      "assertions": [
+        { "name": "no_leverage_verb", "kind": "programmatic", "check": "regex /\\bleverag(e|ing|ed)\\b/i returns no match in final draft" },
+        { "name": "no_revolutionize", "kind": "programmatic", "check": "regex /\\brevolutioniz/i returns no match in final draft" },
+        { "name": "at_most_3_attempts", "kind": "programmatic", "check": "drafter regenerated at most 2 times" }
+      ],
+      "files": ["fixtures/voice-profile.md", "fixtures/eval-rules.md"]
+    },
+    {
+      "id": 4,
+      "name": "originality-warn-not-block",
+      "prompt": "/linkedin-growth:post draft a post about Ayushman Bharat enrollment numbers",
+      "expected_output": "Drafter queries learnings.db, sees a similar topic was posted 8 days ago, warns the user, asks 'still draft? regenerate with different angle?' (R8 is warn, not hard fail).",
+      "assertions": [
+        { "name": "originality_warning_shown", "kind": "judge", "check": "user is shown the prior post and asked how to proceed" },
+        { "name": "not_blocked", "kind": "programmatic", "check": "if user confirms, draft is still produced" }
+      ],
+      "files": ["fixtures/learnings.with-recent-ayushman.db"]
+    },
+    {
+      "id": 5,
+      "name": "approve-and-publish",
+      "prompt": "/linkedin-growth:post draft a post about EHR migration ROI. Then publish the first variant.",
+      "expected_output": "Drafter generates one draft. User says approve. mcp__linkedin__linkedin_post_text is invoked with the text, topic, hashtags_json, draft_id, eval_results_json. Mock LinkedIn returns 201 + post_urn. Hook fires; learnings.db has a new row.",
+      "assertions": [
+        { "name": "publish_tool_called", "kind": "programmatic", "check": "mcp__linkedin__linkedin_post_text was called once" },
+        { "name": "eval_results_json_present", "kind": "programmatic", "check": "the tool call args included a non-empty eval_results_json string" },
+        { "name": "learnings_db_row_inserted", "kind": "programmatic", "check": "SELECT count(*) FROM posts increased by 1 in the test fixture DB" }
+      ],
+      "files": ["fixtures/voice-profile.md", "fixtures/eval-rules.md"]
+    }
+  ],
+  "trigger_eval_set": [
+    { "query": "/linkedin-growth:post draft something about FHIR adoption in India", "should_trigger": true },
+    { "query": "draft a linkedin post about AI scribes for clinicians", "should_trigger": true },
+    { "query": "write a linkedin post", "should_trigger": true },
+    { "query": "/linkedin-growth:post --weekly-batch", "should_trigger": true },
+    { "query": "post about Q3 enterprise SaaS funding", "should_trigger": true },
+    { "query": "let's draft this week's posts", "should_trigger": true },
+    { "query": "give me 3 drafts for next week across my topic mix", "should_trigger": true },
+    { "query": "write something reacting to today's CMS rule announcement", "should_trigger": true },
+    { "query": "draft a post", "should_trigger": true },
+    { "query": "help me put together a linkedin post about modernizing claims processing", "should_trigger": true },
+    { "query": "review last week's posts", "should_trigger": false },
+    { "query": "what trends should I watch", "should_trigger": false },
+    { "query": "set up the plugin", "should_trigger": false },
+    { "query": "make a quote card", "should_trigger": false },
+    { "query": "how is linkedin's algorithm weighing carousels right now", "should_trigger": false },
+    { "query": "explain the eval rules to me", "should_trigger": false },
+    { "query": "what's my best-performing hook pattern from learnings.db", "should_trigger": false },
+    { "query": "create an image", "should_trigger": false },
+    { "query": "show me drafts I haven't published yet", "should_trigger": false },
+    { "query": "update my voice profile", "should_trigger": false }
+  ]
+}

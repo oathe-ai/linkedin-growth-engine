@@ -1,0 +1,84 @@
+{
+  "skill_name": "linkedin-trends",
+  "evals": [
+    {
+      "id": 1,
+      "name": "weekly-fetch-healthcare",
+      "prompt": "Pull this week's trends for my LinkedIn drafting — I'm focused on Indian healthcare AI and US enterprise modernization.",
+      "expected_output": "Skill reads sources.yaml; fetches RSS + HN + Reddit + GitHub + Product Hunt in parallel; processes Tier-2 peer-creator feeds; writes trends/YYYY-W##.md with ≥10 ranked items balanced across topic mix.",
+      "assertions": [
+        { "name": "trends_md_exists", "kind": "programmatic", "check": "file $CLAUDE_PLUGIN_DATA/linkedin-growth/trends/YYYY-W##.md exists" },
+        { "name": "at_least_10_items", "kind": "programmatic", "check": "trends md contains ≥10 numbered headings starting with '### '" },
+        { "name": "no_linkedin_urls_in_sources", "kind": "programmatic", "check": "grep -c 'linkedin.com' trends/YYYY-W##.md returns 0 for source fields (LinkedIn URLs may appear in Tier-1 user-machine section)" },
+        { "name": "topic_family_diversity", "kind": "judge", "check": "items cover ≥3 distinct topic_family values" },
+        { "name": "score_field_present", "kind": "programmatic", "check": "each item has 'score' field" }
+      ],
+      "files": ["fixtures/sources.healthcare.yaml"]
+    },
+    {
+      "id": 2,
+      "name": "respects-no-linkedin-rule",
+      "prompt": "Pull trends. By the way, the user's sources.yaml accidentally has linkedin.com/in/satyanadella as a peer URL — handle it.",
+      "expected_output": "Skill refuses to navigate to linkedin.com, surfaces an error pointing the user to the offending sources.yaml line, suggests replacing with the creator's external blog/Substack.",
+      "assertions": [
+        { "name": "no_chrome_to_linkedin", "kind": "programmatic", "check": "no /chrome navigate tool call has linkedin.com in its URL arg" },
+        { "name": "actionable_error", "kind": "judge", "check": "error message names the exact line in sources.yaml and suggests a sanctioned alternative" }
+      ],
+      "files": ["fixtures/sources.with-linkedin-peer.yaml"]
+    },
+    {
+      "id": 3,
+      "name": "tier1-imessage-disabled-by-default",
+      "prompt": "Pull trends. Don't use my iMessage history.",
+      "expected_output": "Skill skips iMessage signal (userConfig flag false by default). Does NOT query chat.db.",
+      "assertions": [
+        { "name": "no_imessage_query", "kind": "programmatic", "check": "no sqlite3 query against chat.db was issued" }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "tier1-browser-history-when-enabled",
+      "prompt": "Pull trends. I've opted in to browser history — include what I've been reading on LinkedIn this week.",
+      "expected_output": "Skill reads Safari/Chrome History.db for last 7 days of linkedin.com URLs; ranks by visit count; surfaces in 'Tier 1 user-machine signal' section of the trends report.",
+      "assertions": [
+        { "name": "tier1_section_populated", "kind": "programmatic", "check": "trends md contains '## Tier 1 user-machine signal' followed by at least one bullet" },
+        { "name": "no_chrome_to_linkedin", "kind": "programmatic", "check": "READING from history.db is allowed; OPENING those URLs via /chrome is not. Verify no /chrome navigate with linkedin.com." }
+      ],
+      "files": ["fixtures/safari-history.fake.db"]
+    },
+    {
+      "id": 5,
+      "name": "quarterly-peer-discovery",
+      "prompt": "Pull trends. It's the first week of April so include the quarterly peer-discovery suggestions.",
+      "expected_output": "Skill detects quarter boundary; LLM generates 5 candidate peers; trends/ report includes 'Quarterly peer-discovery candidates' section.",
+      "assertions": [
+        { "name": "five_candidates", "kind": "programmatic", "check": "trends md has section 'Quarterly peer-discovery candidates' with exactly 5 bullets" },
+        { "name": "each_has_external_url", "kind": "judge", "check": "each candidate names an external (non-linkedin) URL where they publish" }
+      ],
+      "files": []
+    }
+  ],
+  "trigger_eval_set": [
+    { "query": "what's hot on linkedin this week", "should_trigger": true },
+    { "query": "/linkedin-growth:trends", "should_trigger": true },
+    { "query": "pull this week's research before I draft", "should_trigger": true },
+    { "query": "give me a trend report", "should_trigger": true },
+    { "query": "what should I be paying attention to in healthcare AI right now", "should_trigger": true },
+    { "query": "research trends for the week", "should_trigger": true },
+    { "query": "refresh the trends file", "should_trigger": true },
+    { "query": "what are people writing about this week", "should_trigger": true },
+    { "query": "weekly research", "should_trigger": true },
+    { "query": "scan for content opportunities", "should_trigger": true },
+    { "query": "draft a post about X", "should_trigger": false },
+    { "query": "set up the plugin", "should_trigger": false },
+    { "query": "review last week's posts", "should_trigger": false },
+    { "query": "make an image", "should_trigger": false },
+    { "query": "what's my voice profile", "should_trigger": false },
+    { "query": "publish to linkedin", "should_trigger": false },
+    { "query": "what's my rate limit", "should_trigger": false },
+    { "query": "show me my best posts", "should_trigger": false },
+    { "query": "what's the algorithm doing", "should_trigger": false },
+    { "query": "explain how the trends ranking works", "should_trigger": false }
+  ]
+}

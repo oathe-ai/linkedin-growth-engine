@@ -1,0 +1,61 @@
+/* Shared styles for linkedin-image HTML templates. */
+:root {
+  --bg: #ffffff;
+  --fg: #0b0b0b;
+  --accent: #0a66c2;   /* default — overridden by brand.json */
+  --muted: #5e6a75;
+  --font-display: "Inter", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1080px;
+  height: 1080px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 96px;
+}
+
+.kicker {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.brand-mark {
+  position: absolute;
+  bottom: 48px;
+  left: 96px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.brand-mark img { height: 28px; }
+
+.accent-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 12px;
+  width: 100%;
+  background: var(--accent);
+}

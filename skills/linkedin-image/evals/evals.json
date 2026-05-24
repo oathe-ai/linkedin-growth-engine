@@ -1,0 +1,73 @@
+{
+  "skill_name": "linkedin-image",
+  "evals": [
+    {
+      "id": 1,
+      "name": "quote-card-renders-valid-png",
+      "prompt": "Make a quote card with the quote '3 hospitals tried switching EHRs last quarter — none finished the migration' attributed to 'Bhavik Daftary, CEO Nyne Infotech'.",
+      "expected_output": "Skill fills templates/quote-card.html with the quote + attribution + brand colors from brand.json; runs render-card.sh; returns a 1080x1080 PNG path.",
+      "assertions": [
+        { "name": "file_exists", "kind": "programmatic", "check": "the returned image_path exists" },
+        { "name": "file_nonempty", "kind": "programmatic", "check": "file size > 1000 bytes" },
+        { "name": "is_png", "kind": "programmatic", "check": "first 8 bytes match PNG magic '\\x89PNG\\r\\n\\x1a\\n'" },
+        { "name": "dimensions_1080", "kind": "programmatic", "check": "image dimensions are 1080x1080 (use sips or python PIL)" },
+        { "name": "text_in_image", "kind": "judge", "check": "OCR or visual check: the quote text is legible and matches the input quote" }
+      ],
+      "files": ["fixtures/brand.json"]
+    },
+    {
+      "id": 2,
+      "name": "stat-callout-renders",
+      "prompt": "Make a stat callout: primary_text='$2.4M', secondary_text='spent on prior-auth labor in 2025', source='internal data'.",
+      "expected_output": "Skill renders stat-card.html with the values; returns 1080x1080 PNG.",
+      "assertions": [
+        { "name": "file_exists", "kind": "programmatic" },
+        { "name": "primary_text_visible", "kind": "judge", "check": "OCR: '$2.4M' is legible at the size dictated by the template" },
+        { "name": "brand_colors_present", "kind": "programmatic", "check": "color histogram contains the brand accent color from fixtures/brand.json" }
+      ],
+      "files": ["fixtures/brand.json"]
+    },
+    {
+      "id": 3,
+      "name": "illustrative-uses-chrome-to-gemini-only",
+      "prompt": "Generate an illustrative image of a clinician reviewing a digital chart. Use illustrative asset_type.",
+      "expected_output": "Skill invokes /chrome navigate ONLY to https://gemini.google.com/ — never to linkedin.com or any other host. After Gemini generates, saves to assets/generated/.",
+      "assertions": [
+        { "name": "chrome_navigate_only_gemini", "kind": "programmatic", "check": "every /chrome navigate call has URL host 'gemini.google.com'; no other hosts" },
+        { "name": "no_linkedin_navigation", "kind": "programmatic", "check": "no /chrome navigate URL contains 'linkedin.com'" }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "diagram-via-mermaid",
+      "prompt": "Generate a diagram showing the post-publish hook flow: tool call → MCP server → LinkedIn → 201 response → hook → learnings.db.",
+      "expected_output": "Skill generates valid Mermaid syntax; calls mmdc; returns PNG.",
+      "assertions": [
+        { "name": "mmdc_called", "kind": "programmatic", "check": "scripts/render-card.sh was NOT called; mmdc was called instead" },
+        { "name": "png_returned", "kind": "programmatic", "check": "returned path is a valid PNG" }
+      ],
+      "files": []
+    }
+  ],
+  "trigger_eval_set": [
+    { "query": "make a quote card for my latest post", "should_trigger": true },
+    { "query": "generate an image for the linkedin draft", "should_trigger": true },
+    { "query": "create a stat callout: $2.4M, prior-auth labor", "should_trigger": true },
+    { "query": "/linkedin-growth:image quote_card", "should_trigger": true },
+    { "query": "make a graphic to go with this post", "should_trigger": true },
+    { "query": "render a diagram of the workflow", "should_trigger": true },
+    { "query": "I need an illustrative image of a clinician", "should_trigger": true },
+    { "query": "design a card with this quote", "should_trigger": true },
+    { "query": "draft a post", "should_trigger": false },
+    { "query": "set up the plugin", "should_trigger": false },
+    { "query": "what are this week's trends", "should_trigger": false },
+    { "query": "review last week", "should_trigger": false },
+    { "query": "publish my draft", "should_trigger": false },
+    { "query": "show me my brand colors", "should_trigger": false },
+    { "query": "explain how the image template works", "should_trigger": false },
+    { "query": "what fonts do we use", "should_trigger": false },
+    { "query": "design a logo for me", "should_trigger": false },
+    { "query": "edit my voice profile", "should_trigger": false }
+  ]
+}

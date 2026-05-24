@@ -1,0 +1,67 @@
+{
+  "skill_name": "linkedin-review",
+  "evals": [
+    {
+      "id": 1,
+      "name": "captures-week-of-metrics",
+      "prompt": "/linkedin-growth:review-week",
+      "expected_output": "Skill queries posts_needing_metrics; for each, prompts user to paste analytics; updates metrics_24h_json; appends 5-line synthesis to notes.md; identifies top-3 candidates for _BEST.md.",
+      "assertions": [
+        { "name": "all_recent_posts_processed", "kind": "programmatic", "check": "after run, SELECT count(*) FROM posts WHERE ts < now-1d AND metrics_24h_json IS NULL == 0" },
+        { "name": "notes_md_has_new_section", "kind": "programmatic", "check": "notes.md has a new '## Week of YYYY-MM-DD' section appended" },
+        { "name": "aggregates_recomputed", "kind": "programmatic", "check": "topics_seen.avg_engagement_7d is populated for at least one row" }
+      ],
+      "files": ["fixtures/learnings.with-3-recent-posts-no-metrics.db"]
+    },
+    {
+      "id": 2,
+      "name": "no-api-calls-to-linkedin",
+      "prompt": "/linkedin-growth:review-week",
+      "expected_output": "Skill does NOT call mcp__linkedin__linkedin_whoami or any other LinkedIn API tool — there is no consumer-API path to post analytics.",
+      "assertions": [
+        { "name": "no_linkedin_mcp_calls", "kind": "programmatic", "check": "no mcp__linkedin__* tool was called" }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "quarterly-peer-discovery-fires",
+      "prompt": "/linkedin-growth:review-week (it's the first Sunday of April)",
+      "expected_output": "Skill detects quarter boundary; LLM generates 5 candidate peers; user prompted to accept/skip each; accepted peers appended to sources.yaml.",
+      "assertions": [
+        { "name": "five_candidates_offered", "kind": "judge", "check": "exactly 5 candidates were shown to the user" },
+        { "name": "sources_yaml_updated_if_accepted", "kind": "programmatic", "check": "if user accepts at least one, sources.yaml mtime > previous mtime" }
+      ],
+      "files": ["fixtures/voice-profile.md", "fixtures/growth-playbook.md", "fixtures/sources.yaml"]
+    },
+    {
+      "id": 4,
+      "name": "skip-post-without-metrics",
+      "prompt": "/linkedin-growth:review-week",
+      "expected_output": "User skips one post (says 'skip' or empty input). That row's metrics_24h_json is set to a sentinel ('skipped') so it isn't re-asked next week.",
+      "assertions": [
+        { "name": "skipped_post_marked", "kind": "programmatic", "check": "the skipped post has metrics_24h_json = '{\"skipped\": true}' or similar non-null" }
+      ],
+      "files": ["fixtures/learnings.with-3-recent-posts-no-metrics.db"]
+    }
+  ],
+  "trigger_eval_set": [
+    { "query": "/linkedin-growth:review-week", "should_trigger": true },
+    { "query": "let's do weekly review", "should_trigger": true },
+    { "query": "review last week's linkedin posts", "should_trigger": true },
+    { "query": "weekly metrics check-in", "should_trigger": true },
+    { "query": "update learnings with this week's numbers", "should_trigger": true },
+    { "query": "I have my analytics screenshot — ingest", "should_trigger": true },
+    { "query": "Sunday review", "should_trigger": true },
+    { "query": "capture last week's engagement", "should_trigger": true },
+    { "query": "draft this week's posts", "should_trigger": false },
+    { "query": "set up the plugin", "should_trigger": false },
+    { "query": "what trends are hot", "should_trigger": false },
+    { "query": "publish a draft", "should_trigger": false },
+    { "query": "make a quote card", "should_trigger": false },
+    { "query": "show me my best posts of all time", "should_trigger": false },
+    { "query": "what's my voice profile look like", "should_trigger": false },
+    { "query": "fix the eval rules", "should_trigger": false },
+    { "query": "explain how learnings.db works", "should_trigger": false }
+  ]
+}

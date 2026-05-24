@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "linkedin": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/linkedin/dist/server.js"],
+      "env": {
+        "LINKEDIN_CLIENT_ID": "${user_config.linkedin_client_id}",
+        "LINKEDIN_CLIENT_SECRET": "${user_config.linkedin_client_secret}",
+        "LINKEDIN_REDIRECT_URI": "${user_config.linkedin_redirect_uri}",
+        "LINKEDIN_ACCESS_TOKEN": "${user_config.linkedin_access_token}",
+        "LINKEDIN_REFRESH_TOKEN": "${user_config.linkedin_refresh_token}",
+        "LINKEDIN_TOKEN_EXPIRES_AT": "${user_config.linkedin_token_expires_at}",
+        "LINKEDIN_PERSON_URN": "${user_config.linkedin_person_urn}",
+        "PLUGIN_DATA": "${CLAUDE_PLUGIN_DATA}"
+      }
+    }
+  }
+}

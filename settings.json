@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.claude.com/en/docs/claude-code/schemas/settings.schema.json",
+  "permissions": {
+    "allow": [
+      "Bash(${CLAUDE_PLUGIN_ROOT}/scripts/*.sh:*)",
+      "Bash(${CLAUDE_PLUGIN_ROOT}/bin/lg:*)",
+      "Read(${CLAUDE_PLUGIN_DATA}/**)",
+      "Write(${CLAUDE_PLUGIN_DATA}/**)"
+    ],
+    "deny": [
+      "WebFetch(domain:linkedin.com)"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.claude.com/en/docs/claude-code/schemas/hooks.schema.json",
+  "PostToolUse": [
+    {
+      "matcher": "mcp__linkedin__linkedin_post_text|mcp__linkedin__linkedin_post_image|mcp__linkedin__linkedin_post_multi_image",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "${CLAUDE_PLUGIN_ROOT}/scripts/post-publish.sh"
+        }
+      ]
+    }
+  ]
+}

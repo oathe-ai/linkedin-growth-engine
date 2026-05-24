@@ -1,0 +1,21 @@
+.DS_Store
+node_modules/
+dist/
+build/
+*.log
+.env
+.env.local
+.firecrawl/
+docs/darwin/
+
+# Per-user state lives in ${CLAUDE_PLUGIN_DATA}, never in repo
+# but in case someone runs the plugin from the dev dir for testing:
+data-local/
+*.sqlite
+*.sqlite-journal
+learnings.db
+token.json
+rate-limits.json
+
+# Skill-creator workspaces produced during eval iteration
+*-workspace/

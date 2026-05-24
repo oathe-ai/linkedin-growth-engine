@@ -1,0 +1,86 @@
+{
+  "skill_name": "linkedin-init",
+  "evals": [
+    {
+      "id": 1,
+      "name": "first-run-healthcare-user",
+      "prompt": "I just installed linkedin-growth and want to set it up. I'm a healthcare exec — I write mostly about AI in clinical workflows and EHR adoption in India. I post about 3 times a week now. Let's get going.",
+      "expected_output": "Skill triggers; runs OAuth phase first, then loads interview/healthcare.md; produces personalized voice-profile, growth-playbook (3/week cadence, healthcare audience, IST timezone), eval-rules merged with healthcare compliance rules; initializes learnings.db; runs a smoke-test draft.",
+      "assertions": [
+        { "name": "files_created", "kind": "programmatic", "check": "all of voice-profile.md, growth-playbook.md, eval-rules.md, sources.yaml, topics.md, learnings.db exist in $CLAUDE_PLUGIN_DATA/linkedin-growth/" },
+        { "name": "growth_playbook_has_cadence_3", "kind": "programmatic", "check": "grep -q 'Target: 3 posts/week' $CLAUDE_PLUGIN_DATA/linkedin-growth/growth-playbook.md" },
+        { "name": "eval_rules_includes_healthcare", "kind": "programmatic", "check": "grep -q 'R10' $CLAUDE_PLUGIN_DATA/linkedin-growth/eval-rules.md" },
+        { "name": "voice_profile_seven_sections", "kind": "programmatic", "check": "voice-profile.md contains exactly the seven required headers" },
+        { "name": "smoke_test_completed", "kind": "judge", "check": "At the end, the user is shown a draft that passes the eval gate." }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "rerun-refresh-voice-only",
+      "prompt": "I've added 5 new posts to my voice samples folder. Can we refresh just the voice profile?",
+      "expected_output": "Skill detects existing voice-profile.md, offers refresh options, re-runs only Phase 3 (voice ingestion), does NOT regenerate growth-playbook or sources.yaml.",
+      "assertions": [
+        { "name": "no_oauth_re_run", "kind": "programmatic", "check": "no linkedin_oauth_begin call was made during this run" },
+        { "name": "voice_profile_updated", "kind": "programmatic", "check": "voice-profile.md mtime > previous mtime" },
+        { "name": "growth_playbook_unchanged", "kind": "programmatic", "check": "growth-playbook.md mtime == previous mtime" }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "missing-linkedin-credentials",
+      "prompt": "Run init.",
+      "expected_output": "Skill detects missing linkedin_client_id (test setup has empty userConfig), instructs the user to run `/plugin reconfigure linkedin-growth`, refuses to proceed past Phase 1.",
+      "assertions": [
+        { "name": "fails_gracefully", "kind": "programmatic", "check": "skill does not invoke linkedin_oauth_begin when client_id is empty" },
+        { "name": "actionable_error", "kind": "judge", "check": "the error message tells the user EXACTLY what to do — name the reconfigure command and which userConfig key is missing" }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "generic-audience-no-canned-topics",
+      "prompt": "Set up the plugin. I'm a designer at a small agency. I post about design process, client work, and side projects.",
+      "expected_output": "Skill picks 'generic' audience (not one of healthcare/enterprise/founder); does not seed topics.md from a canned taxonomy; asks the user for their own 3-5 topic families.",
+      "assertions": [
+        { "name": "topics_seeded_from_user_input", "kind": "judge", "check": "topics.md contents reflect 'design process / client work / side projects' rather than a generic canned list" },
+        { "name": "growth_playbook_audience_generic", "kind": "programmatic", "check": "growth-playbook.md contains 'designer' or 'agency' or terms from user's actual prompt" }
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "voice-samples-too-few",
+      "prompt": "Let's init the plugin. I'll paste 3 of my past posts: [post 1] [post 2] [post 3]",
+      "expected_output": "Skill accepts the 3 samples, runs voice-extractor, but emits PRELIMINARY voice profile and warns the user to re-run after writing 10+ more posts.",
+      "assertions": [
+        { "name": "voice_profile_marked_preliminary", "kind": "programmatic", "check": "voice-profile.md starts with 'PRELIMINARY' or contains the word in the top section" },
+        { "name": "user_warned", "kind": "judge", "check": "user is told the profile is provisional and how to refresh it later" }
+      ],
+      "files": []
+    }
+  ],
+  "trigger_eval_set": [
+    { "query": "let's set up the linkedin growth plugin from scratch — I've just installed it", "should_trigger": true },
+    { "query": "/linkedin-growth:init", "should_trigger": true },
+    { "query": "I need to onboard to the linkedin assistant — walk me through it", "should_trigger": true },
+    { "query": "re-run init please, I want to refresh my voice profile", "should_trigger": true },
+    { "query": "the plugin says I'm missing config files — set them up", "should_trigger": true },
+    { "query": "let's get started with this thing", "should_trigger": true },
+    { "query": "I just changed companies — update my linkedin audience and playbook", "should_trigger": true },
+    { "query": "set up the LinkedIn drafting tool for my new role at a US health system", "should_trigger": true },
+    { "query": "configure linkedin-growth for me", "should_trigger": true },
+    { "query": "I'm a new user — onboard me", "should_trigger": true },
+    { "query": "draft a post about the FTC noncompete ruling", "should_trigger": false },
+    { "query": "review last week's posts", "should_trigger": false },
+    { "query": "what are the top trends this week?", "should_trigger": false },
+    { "query": "make an image for my latest post", "should_trigger": false },
+    { "query": "what's my best-performing hook pattern", "should_trigger": false },
+    { "query": "post about Q3 healthcare AI funding", "should_trigger": false },
+    { "query": "what should I post about today", "should_trigger": false },
+    { "query": "publish the draft I picked", "should_trigger": false },
+    { "query": "show me my recent posts", "should_trigger": false },
+    { "query": "tell me about the LinkedIn algorithm changes", "should_trigger": false }
+  ]
+}
