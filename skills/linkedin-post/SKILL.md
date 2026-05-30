@@ -274,6 +274,27 @@ Why fresh-context per iteration matters: the v0.5.0 architecture had the drafter
 
 Sanity ceiling: if total tokens spent on this single topic exceed 50,000, escalate to user. Otherwise iterate until pass or stuck.
 
+## Step 6.5 — MANDATORY simplifier pass (after critic passes, before presenting)
+
+The critic is a gate — it catches slop tells but does NOT cut for clarity. A draft can pass every check and still be six-ideas-crammed, every-line-a-punch, hard to follow. So every passing draft goes through the simplifier before the user sees it.
+
+Dispatch `linkedin-growth:simplifier`:
+
+```yaml
+Agent({
+  subagent_type: 'linkedin-growth:simplifier',
+  prompt: |
+    Simplify this draft to one followable idea. SUBTRACTIVE ONLY — delete, merge,
+    plain-word swaps. Never add a new fact/claim/idea/flourish.
+    Draft path: <the passing draft file>
+    Return the simplified body + one line: kept / cut.
+})
+```
+
+The simplifier returns a leaner body. Because it's subtractive (can't add tells) and runs the lint itself, you do NOT re-run the full critic — but DO run `scripts/draft-lint.sh` on its output as a cheap backstop. If the lint is clean, save the simplified version as the final draft and present that. Keep the pre-simplifier version as `<slug>.verbose.md` so the user can compare if they want.
+
+This is the stage that makes the post followable on one read. It's mandatory, not optional.
+
 `same_count >= 3` means the drafter has tried to fix the same critique three times in a row and the critic is still flagging the same patterns. That's "stuck" — the user needs to intervene (manual edit, different topic, or different angle).
 
 ## Step 7 — Present to user
