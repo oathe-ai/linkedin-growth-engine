@@ -30,22 +30,21 @@ Read every input. Filter to what's actually relevant to the topic.
 
 This genre is sharp commentary on real news. The post is only as good as how current it is. Do NOT rely on cached knowledge or a stale `trends/` file. Pull what's actually happening NOW.
 
-Pull what's happening NOW from these free sources (no API keys needed). Run them in parallel, last 7–30 days:
+Pull what's happening NOW. Use the committed signal fetcher first (it's tested and isolates failures), then firecrawl for news + Reddit:
 
-1. **firecrawl news** (primary — best output):
+1. **HN + GitHub** — one robust call (do NOT improvise curl loops; they fail silently):
+   ```
+   bash ${CLAUDE_PLUGIN_ROOT}/scripts/fetch-signals.sh "<topic keywords>" "" 21
+   ```
+   Returns JSON: `hn[]` (sorted by points = traction), `github[]` (sorted by stars = what's blowing up), plus a `summary` and `errors` block so you know what fetched. Reddit may 403 in there — that's fine, get it via firecrawl below.
+
+2. **News + Reddit via firecrawl** (authed, bypasses Reddit's block):
    ```
    firecrawl search "<topic>" --tbs qdr:w --sources news --limit 8 -o /tmp/lg-news-$$.json
-   firecrawl search "<topic> 2026" --tbs qdr:w --limit 8 -o /tmp/lg-web-$$.json
+   firecrawl search "<topic> reddit OR discussion 2026" --tbs qdr:m --limit 6 -o /tmp/lg-disc-$$.json
    ```
-2. **Hacker News** (highest-signal AI/tech discourse — what's getting discussed):
-   ```
-   firecrawl scrape "http://hn.algolia.com/api/v1/search_by_date?query=<topic>&tags=story&numericFilters=created_at_i>$(date -v-14d +%s)" -o /tmp/lg-hn-$$.json
-   ```
-   (or WebFetch the same URL). Sort the results by `points` — high points = traction.
-3. **GitHub trending** (what AI tooling is blowing up — leading indicator): WebFetch `https://api.github.com/search/repositories?q=<topic-keywords>+created:>2026-04&sort=stars&order=desc` (free, no auth needed for search).
-4. **Reddit** (practitioner sentiment): WebFetch `https://www.reddit.com/r/<relevant-sub>/top.json?t=week` (e.g. recruiting, ExperiencedDevs, artificial).
 
-If firecrawl isn't authed, fall back to WebSearch / WebFetch on the same queries.
+If firecrawl isn't authed, fall back to WebSearch on the same queries. The fetch-signals script needs no auth — HN + GitHub always work.
 
 Pull what's CURRENT and getting traction: a company's announcement this week, a fresh funding round, a viral thread, a just-published report with a number, an executive quote. Capture: named entity, specific fact/number, date, source URL. Note which items had real traction (HN points, GitHub stars, upvotes) — that's the "going viral" signal.
 

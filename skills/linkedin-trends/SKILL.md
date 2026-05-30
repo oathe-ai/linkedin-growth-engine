@@ -20,13 +20,20 @@ Run all fetches in parallel where possible.
 
 ### Step 1 — Tier 0 (always on)
 
-For each source in `sources.yaml`:
+**Do NOT improvise curl loops — they fail silently.** Use the committed fetcher for HN + GitHub, firecrawl for everything else.
 
-- **RSS feeds**: fetch via `curl`, parse with `xq` or `xmlstarlet`. Keep items from last 7 days. Extract title, link, summary, ts.
-- **Hacker News**: GET `https://hacker-news.firebaseio.com/v0/topstories.json`; for each story id, GET `/v0/item/{id}.json`; filter by `sources.yaml.hacker_news.keywords` against title; limit to last 7 days.
-- **Reddit**: for each sub in `sources.yaml.reddit.subs`, GET `https://www.reddit.com/r/{sub}/top.json?t=week`; no auth needed.
-- **GitHub trending**: scrape `https://github.com/trending?since=weekly` filtered to `sources.yaml.github_trending.topics`. Use `curl` + a small HTML parser.
-- **Product Hunt**: scrape `https://www.producthunt.com/topics/{cat}` per `sources.yaml.product_hunt.categories`.
+- **HN + GitHub** — one robust call per keyword cluster from `sources.yaml` (it isolates failures and returns JSON with a `summary`/`errors` block):
+  ```
+  bash ${CLAUDE_PLUGIN_ROOT}/scripts/fetch-signals.sh "<keyword cluster>" "<subs csv>" 7
+  ```
+  `hn[]` is sorted by points (traction), `github[]` by stars (what's blowing up). Run it for each of the user's main topic clusters.
+- **RSS feeds**: fetch via firecrawl (`firecrawl scrape <rss_url>`) or `curl` + `xmlstarlet`. Keep items from last 7 days: title, link, summary, ts.
+- **Reddit + Product Hunt + news**: via firecrawl (it bypasses the blocks that kill direct JSON/HTML fetches):
+  ```
+  firecrawl search "<topic>" --tbs qdr:w --sources news --limit 8 -o /tmp/lg-news.json
+  firecrawl scrape "https://www.reddit.com/r/<sub>/top/?t=week" -o /tmp/lg-reddit.json
+  ```
+  Direct `reddit.com/*.json` now 403s for unauthenticated fetches — always go through firecrawl.
 
 ### Step 2 — Tier 1 (gated)
 
