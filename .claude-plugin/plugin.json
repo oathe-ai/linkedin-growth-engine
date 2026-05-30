@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.claude.com/en/docs/claude-code/schemas/plugin.schema.json",
   "name": "linkedin-growth",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "Voice-matched, compliant LinkedIn drafting + publishing + learning assistant. Runs on your machine, posts via the official LinkedIn API, learns from your engagement. No browser automation on linkedin.com.",
   "author": {
     "name": "Shez Malik",
@@ -9,7 +9,14 @@
   },
   "license": "MIT",
   "homepage": "https://github.com/shez/linkedin-growth",
-  "keywords": ["linkedin", "content", "drafting", "publishing", "social", "growth"],
+  "keywords": [
+    "linkedin",
+    "content",
+    "drafting",
+    "publishing",
+    "social",
+    "growth"
+  ],
   "userConfig": {
     "linkedin_client_id": {
       "type": "string",

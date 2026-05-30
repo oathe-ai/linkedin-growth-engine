@@ -45,7 +45,9 @@ You do need to know which topic(s) you're writing about, and Mode A requires cad
 
 - The user handed you a topic. Use it. Skip batch logic.
 
-## Step 3 — Dispatch researcher PER topic
+## Step 3 — Dispatch researcher PER topic (ALWAYS fresh — never reuse a stale bundle)
+
+**Always run the researcher.** This is news-commentary; the value is being current. Do NOT reuse an existing `research/<topic-slug>.md` just because it's on disk — a bundle older than ~24h, or one with `specific_events_thin: true` / `cached_industry_knowledge_offline` in its frontmatter, is stale and will ground the post in last week's (or training-data) knowledge. When in doubt, re-run. The researcher pulls live events (firecrawl/HN/GitHub) in its Step 0, so a fresh run is cheap and current.
 
 For each chosen topic, dispatch `linkedin-growth:topic-researcher` (this exact namespaced name; bare `topic-researcher` will fail with "agent type not found"). Pass:
 
