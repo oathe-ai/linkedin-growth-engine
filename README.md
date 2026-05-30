@@ -14,7 +14,7 @@ A Claude Code plugin that drafts, publishes, and learns from LinkedIn posts. Voi
 
 ```
 # 1. Install the plugin (one-time)
-/plugin marketplace add github:shez/linkedin-growth     # or local path
+/plugin marketplace add github:oathe-ai/linkedin-growth-engine     # or local path
 /plugin install linkedin-growth@<marketplace>
 
 # 2. Configure (one-time — Claude Code will prompt you)
@@ -51,8 +51,6 @@ The plugin stores tokens in your OS keychain (via the plugin's `sensitive: true`
 ## Architecture (one paragraph)
 
 A Claude Code plugin: skills under `skills/`, hooks under `hooks/`, a bundled MCP server under `mcp/linkedin/` (TypeScript) that owns OAuth + posting + rate limits. Per-user state (voice profile, learnings DB, drafts, generated images) lives in `${CLAUDE_PLUGIN_DATA}/linkedin-growth/` — survives plugin updates, isolated per user. Plugin code is read-only on the user's machine; mutable state is only in plugin-data.
-
-See `/Users/shezmalik/.claude/plans/i-m-making-a-linkedin-fancy-bachman.md` for the full spec.
 
 ## What this plugin will NOT do
 
