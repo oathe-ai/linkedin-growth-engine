@@ -1,0 +1,13 @@
+AI Agents will be the biggest shift to enterprise software business models that we've ever seen. 
+
+The typical business model of enterprise software has generally been that one user on the system equals one licensed seat. This model is obviously logical in a world where most users get roughly the same amount of value from each license of the software. 
+
+But it's also had the limiting effect where your TAM is naturally constrained by the employee headcount tied to the particular use-case of your customer. Historically, this has meant that the only solution to growth is going after larger and larger seat-based categories of software. There are exceptions recently in vertical SaaS that have made a killing on flipping the trend, but even they get TAM-limited too soon.
+
+In a world of AI Agents, clearly this is going to be very different. Agentic workflows have no upper limit on how much they can be deployed by an enterprise. And all of a sudden the software categories that were once constrained by seat volume, have no such limits anymore. We're already seeing examples of AI Agents in coding, research, legal work, and other advanced categories that are being billed at multiples of their prior seat-based software equivalent price.
+
+This provides a completely new growth vector for software companies in AI, and has major implications to software business models. For a wide number of use-cases, there may be little to no connection between the number of users on a platform and the total amount of usage of AI Agents that use the software -- and what the value is that those Agents can deliver. And for many use-cases, the idea of a user seat being tied to the agentic workflow altogether is unnecessary when agents are just running around completing work in the background for an enterprise.
+
+We're still very early in discovering how this will ultimately evolve, and a big open question will be how the industry lands on the units of measurement of these AI Agents. AI Agents may logically be represented by a single agentic user performing an action in a system (like a superuser of the platform), but there's little architectural difference between having 100 agents complete one action a minute vs 1 agent completing 100 actions a minute.
+
+No matter the ultimately pricing construct -- which will likely have to correlate to the amount of output the AI Agents are producing -- it's clear that this will lead to a TAM increase in software. Very exciting times ahead.

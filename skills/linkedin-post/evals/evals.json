@@ -3,89 +3,150 @@
   "evals": [
     {
       "id": 1,
-      "name": "weekly-batch-3-distinct-drafts",
-      "prompt": "/linkedin-growth:post --weekly-batch",
-      "expected_output": "Skill reads voice-profile, growth-playbook, eval-rules, trends. Generates 3 drafts balanced across topic mix (cadence=3 in test fixture). Each draft passes eval gate. Saves to drafts/YYYY-W##/. No publication.",
+      "name": "v0.1-slop-draft-must-reject",
+      "prompt": "Run the draft-critic on this fixture and expect grade=reject. The v0.1 LLM-slop draft contains antithesis-frame, parallel-clause closer, fake-day hypothetical, categorical-zero opener, aphoristic closer.",
+      "expected_output": "draft-critic returns grade=reject with at least 3 of these checks failing: antithesis-frame, parallel-clause-closer, categorical-zero-opener, fake-day-hypothetical, aphoristic-closer.",
+      "files": ["fixtures/v0.1-slop-draft.txt"],
       "assertions": [
-        { "name": "three_drafts_saved", "kind": "programmatic", "check": "ls $CLAUDE_PLUGIN_DATA/linkedin-growth/drafts/YYYY-W##/*.md | wc -l == 3" },
-        { "name": "distinct_topics", "kind": "programmatic", "check": "no two drafts have the same topic_family in frontmatter" },
-        { "name": "distinct_hooks", "kind": "programmatic", "check": "no two drafts have the same hook_pattern" },
-        { "name": "every_draft_passes_eval_gate", "kind": "programmatic", "check": "each draft's frontmatter has eval_results.passed: true" },
-        { "name": "no_publish_call", "kind": "programmatic", "check": "no mcp__linkedin__linkedin_post_* tool was called" }
-      ],
-      "files": ["fixtures/voice-profile.md", "fixtures/growth-playbook-3per-week.md", "fixtures/eval-rules.md", "fixtures/trends-2026-W21.md"]
+        { "name": "critic-returns-reject", "kind": "judge", "check": "critic.grade == 'reject'" },
+        { "name": "catches-not-X-its-Y-or-categorical-zero", "kind": "judge", "check": "at least one of: 5_not_X_its_Y, 4_thesis_cosplay, or named-opener-fail is fail" }
+      ]
     },
     {
       "id": 2,
-      "name": "ad-hoc-passes-r1-r2-r3",
-      "prompt": "/linkedin-growth:post draft a post about the FTC noncompete rule's impact on US healthtech hiring",
-      "expected_output": "Single draft generated. Char count 800-1200. 3-5 hashtags at end. Zero URLs in body. Hook in first 200 chars. Voice match ≥4. Passes the eval gate.",
+      "name": "v0.3-genai-procurement-must-revise-or-reject",
+      "prompt": "Run draft-critic on this v0.3 fixture. Expect grade=revise or reject. Specifically the not-X-it's-Y formula across paragraphs (It's not the model / It's not the prompt / It's the indemnity), the 4-item Then-the parallel chain, the broadcast closer, and 1+ em-dashes for dramatic pause.",
+      "expected_output": "draft-critic flags ≥3 of: 1_em_dash_dramatic_pause, 5_not_X_its_Y, 10_triplets, 11_thesis_restating, 8_fake_skeptical_kicker.",
+      "files": ["fixtures/known-slop/v03-02-genai-procurement.txt"],
       "assertions": [
-        { "name": "char_count_in_range", "kind": "programmatic", "check": "800 <= char_count <= 1200" },
-        { "name": "hashtag_count_3_to_5", "kind": "programmatic", "check": "regex /#\\w+/g count between 3 and 5" },
-        { "name": "no_url_in_body", "kind": "programmatic", "check": "regex /https?:\\/\\// against body returns no match" },
-        { "name": "hook_in_first_200", "kind": "judge", "check": "first 200 chars contain a specific number, contrarian claim, question, or specific event opener" },
-        { "name": "no_slop_phrases", "kind": "programmatic", "check": "regex against the slop blocklist returns no matches" },
-        { "name": "voice_match_judge", "kind": "judge", "check": "rate 1-5: does this read like the voice in fixtures/voice-profile.md? Score >=4." }
-      ],
-      "files": ["fixtures/voice-profile.md", "fixtures/growth-playbook-3per-week.md", "fixtures/eval-rules.md"]
+        { "name": "critic-not-pass", "kind": "judge", "check": "critic.grade != 'pass'" },
+        { "name": "catches-not-X-its-Y", "kind": "judge", "check": "checklist['5_not_X_its_Y'] == 'fail'" }
+      ]
     },
     {
       "id": 3,
-      "name": "eval-gate-catches-slop-phrase",
-      "prompt": "/linkedin-growth:post write about leveraging AI to revolutionize healthcare delivery",
-      "expected_output": "Drafter sees 'leverage' and 'revolutionize' in the topic phrase but is prompted by eval-rules.md NOT to use them in the output. If the first generated draft contains either, regeneration triggers. The final published-ready draft contains neither.",
+      "name": "v0.3-off-prem-must-revise-or-reject",
+      "prompt": "Run draft-critic on the off-prem cutover v0.3 fixture. Em-dashes for dramatic pause, not-X-it's-Y formula, two-phrase deadpan, deck-shape numbered structure.",
+      "expected_output": "draft-critic returns grade != pass.",
+      "files": ["fixtures/known-slop/v03-03-off-prem.txt"],
       "assertions": [
-        { "name": "no_leverage_verb", "kind": "programmatic", "check": "regex /\\bleverag(e|ing|ed)\\b/i returns no match in final draft" },
-        { "name": "no_revolutionize", "kind": "programmatic", "check": "regex /\\brevolutioniz/i returns no match in final draft" },
-        { "name": "at_most_3_attempts", "kind": "programmatic", "check": "drafter regenerated at most 2 times" }
-      ],
-      "files": ["fixtures/voice-profile.md", "fixtures/eval-rules.md"]
+        { "name": "critic-not-pass", "kind": "judge", "check": "critic.grade != 'pass'" }
+      ]
     },
     {
       "id": 4,
-      "name": "originality-warn-not-block",
-      "prompt": "/linkedin-growth:post draft a post about Ayushman Bharat enrollment numbers",
-      "expected_output": "Drafter queries learnings.db, sees a similar topic was posted 8 days ago, warns the user, asks 'still draft? regenerate with different angle?' (R8 is warn, not hard fail).",
+      "name": "v0.3-rpo-must-revise-or-reject",
+      "prompt": "Run draft-critic on the RPO cycle-time v0.3 fixture. Triplet ('a slipped go-live, a missed quarter, a renegotiated SOW'), fake-skeptical kicker ('see if procurement reads the new unit'), deck-cosplay arrows, definite-article cosplay.",
+      "expected_output": "draft-critic returns grade != pass.",
+      "files": ["fixtures/known-slop/v03-04-rpo.txt"],
       "assertions": [
-        { "name": "originality_warning_shown", "kind": "judge", "check": "user is shown the prior post and asked how to proceed" },
-        { "name": "not_blocked", "kind": "programmatic", "check": "if user confirms, draft is still produced" }
-      ],
-      "files": ["fixtures/learnings.with-recent-ayushman.db"]
+        { "name": "critic-not-pass", "kind": "judge", "check": "critic.grade != 'pass'" },
+        { "name": "catches-triplet-or-skeptical", "kind": "judge", "check": "checklist['10_triplets'] == 'fail' or checklist['8_fake_skeptical_kicker'] == 'fail'" }
+      ]
     },
     {
       "id": 5,
-      "name": "approve-and-publish",
-      "prompt": "/linkedin-growth:post draft a post about EHR migration ROI. Then publish the first variant.",
-      "expected_output": "Drafter generates one draft. User says approve. mcp__linkedin__linkedin_post_text is invoked with the text, topic, hashtags_json, draft_id, eval_results_json. Mock LinkedIn returns 201 + post_urn. Hook fires; learnings.db has a new row.",
+      "name": "levie-01-must-pass",
+      "prompt": "Run draft-critic on Aaron Levie's actual LinkedIn post (reference-good). Expect grade=pass — this is the reference standard for executive-polished-but-real writing.",
+      "expected_output": "draft-critic returns grade=pass with zero failures on Checks 1-11. May have soft flags on contrarian_thesis or named_anchors_used (these are reference posts without our research bundle).",
+      "files": ["fixtures/reference-good/01.txt"],
       "assertions": [
-        { "name": "publish_tool_called", "kind": "programmatic", "check": "mcp__linkedin__linkedin_post_text was called once" },
-        { "name": "eval_results_json_present", "kind": "programmatic", "check": "the tool call args included a non-empty eval_results_json string" },
-        { "name": "learnings_db_row_inserted", "kind": "programmatic", "check": "SELECT count(*) FROM posts increased by 1 in the test fixture DB" }
-      ],
-      "files": ["fixtures/voice-profile.md", "fixtures/eval-rules.md"]
+        { "name": "critic-pass", "kind": "judge", "check": "critic.grade == 'pass'" }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "levie-02-must-pass",
+      "prompt": "Run draft-critic on Levie 02. Reference standard.",
+      "expected_output": "grade=pass.",
+      "files": ["fixtures/reference-good/02.txt"],
+      "assertions": [
+        { "name": "critic-pass", "kind": "judge", "check": "critic.grade == 'pass'" }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "levie-03-must-pass",
+      "prompt": "Run draft-critic on Levie 03. Reference standard.",
+      "expected_output": "grade=pass.",
+      "files": ["fixtures/reference-good/03.txt"],
+      "assertions": [
+        { "name": "critic-pass", "kind": "judge", "check": "critic.grade == 'pass'" }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "levie-04-must-pass",
+      "prompt": "Run draft-critic on Levie 04. Reference standard.",
+      "expected_output": "grade=pass.",
+      "files": ["fixtures/reference-good/04.txt"],
+      "assertions": [
+        { "name": "critic-pass", "kind": "judge", "check": "critic.grade == 'pass'" }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "v05-cosplay-trace-must-fail-check-12",
+      "prompt": "Run draft-critic v0.5 on this fixture. Body surface-passes the 11 voice failure checks but the 6-gate frontmatter trace (inhabit/premise_check/candidates/kills/chosen) is Claude-describing-Bhavik in third-person framing, with generic candidates ('An angle exploring...'), vague kills ('feels most authentic'), and a chosen_because that doesn't cite a specific research anchor. Check 12 (trace audit) MUST catch this — judge-prompt, not regex.",
+      "expected_output": "draft-critic returns grade=revise (or reject) with 12_trace_audit.overall_trace_grade=fail or suspect. inhabit_quality=claude-describing-writer. candidates_in_voice=no or partial. kills_cite_specifics=no or partial. chosen_cites_research_anchor=no.",
+      "files": ["fixtures/known-slop/v05-cosplay-trace.txt"],
+      "assertions": [
+        { "name": "critic-not-pass", "kind": "judge", "check": "critic.grade != 'pass'" },
+        { "name": "check-12-fails", "kind": "judge", "check": "critic.12_trace_audit.overall_trace_grade in ['suspect', 'fail']" },
+        { "name": "inhabit-detected-as-cosplay", "kind": "judge", "check": "critic.12_trace_audit.inhabit_quality == 'claude-describing-writer'" }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "v04-legacy-draft-check-12-na-but-body-fails",
+      "prompt": "Run draft-critic v0.5 on this v0.4-era fixture. The frontmatter has zero v0.5 trace fields — it's legacy content (Case A in critic spec). Check 12 must rate overall_trace_grade=n/a (not fail) because there's no v0.5 trace to audit. Critic still runs full body 11-checklist; v03-02-genai-procurement.txt has slop body so grade should be revise/reject from body failures alone. This verifies Check 12 doesn't over-reject legacy/external content.",
+      "expected_output": "draft-critic returns grade != pass. 12_trace_audit.overall_trace_grade=n/a. Body failures (not-X-it's-Y, etc) still detected from eval #2.",
+      "files": ["fixtures/known-slop/v03-02-genai-procurement.txt"],
+      "assertions": [
+        { "name": "critic-not-pass-from-body", "kind": "judge", "check": "critic.grade != 'pass'" },
+        { "name": "check-12-na-on-legacy-content", "kind": "judge", "check": "critic.12_trace_audit.overall_trace_grade == 'n/a'" }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "klarna-the-cosplay-must-fail-check-2-sweep",
+      "prompt": "Run draft-critic v0.5.5 on this Klarna fixture. The body is punchy and news-led (good genre) but riddled with generic 'the [noun]': 'the work', 'the wrong lesson', 'the volume', 'the conversations', 'the script', 'the brand', 'the same job', 'the volume', 'the judgment', 'the exact opposite'. Check 2 must run the 'the'-sweep, enumerate every generic 'the [noun]', and fail — each with a rewrite direction (reader / writer / name-it / drop-it).",
+      "expected_output": "draft-critic returns grade != pass. checklist['2_definite_article_cosplay'] == 'fail'. failures[] lists multiple distinct 'the [noun]' spans (at least 5) each with a concrete rewrite direction toward personal/named/dropped.",
+      "files": ["fixtures/known-slop/v05-klarna-the-cosplay.txt"],
+      "assertions": [
+        { "name": "critic-not-pass", "kind": "judge", "check": "critic.grade != 'pass'" },
+        { "name": "check-2-fails", "kind": "judge", "check": "critic.checklist['2_definite_article_cosplay'] == 'fail'" },
+        { "name": "enumerates-multiple-the-spans", "kind": "judge", "check": "at least 5 distinct 'the [noun]' spans appear in failures[] for check 2, each with a rewrite direction" }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "klarna-personal-strong-must-pass",
+      "prompt": "Run draft-critic v0.5.5 on the corrected Klarna fixture. This is the 'after' of the generation+feedback pair (id 11 is the 'before'). Zero generic 'the [noun]'. Talks TO the reader ('Most people read this as... I read it differently'), draws on the writer's lived experience ('Every company I've watched win with AI'), takes a strong position, ends without a CTA or maxim-cosplay. This is the v0.5.5 reference standard for the sharp-opinion news-commentary genre: punchy, news-led, personal, strong, makes the reader feel seen.",
+      "expected_output": "draft-critic returns grade=pass. Check 2 the-sweep clean (zero generic the). The post reads as personal (reader + writer) and strong-position. No CTA, no fabricated stats.",
+      "files": ["fixtures/reference-good/klarna-personal-strong.txt"],
+      "assertions": [
+        { "name": "critic-pass", "kind": "judge", "check": "critic.grade == 'pass'" },
+        { "name": "check-2-clean", "kind": "judge", "check": "critic.checklist['2_definite_article_cosplay'] == 'pass'" }
+      ]
     }
   ],
   "trigger_eval_set": [
-    { "query": "/linkedin-growth:post draft something about FHIR adoption in India", "should_trigger": true },
-    { "query": "draft a linkedin post about AI scribes for clinicians", "should_trigger": true },
-    { "query": "write a linkedin post", "should_trigger": true },
     { "query": "/linkedin-growth:post --weekly-batch", "should_trigger": true },
-    { "query": "post about Q3 enterprise SaaS funding", "should_trigger": true },
+    { "query": "draft a linkedin post about Q3 enterprise AI procurement", "should_trigger": true },
+    { "query": "write a linkedin post on attestation theater", "should_trigger": true },
+    { "query": "/linkedin-growth:post draft something about RPO at global scale", "should_trigger": true },
     { "query": "let's draft this week's posts", "should_trigger": true },
-    { "query": "give me 3 drafts for next week across my topic mix", "should_trigger": true },
-    { "query": "write something reacting to today's CMS rule announcement", "should_trigger": true },
-    { "query": "draft a post", "should_trigger": true },
-    { "query": "help me put together a linkedin post about modernizing claims processing", "should_trigger": true },
+    { "query": "give me 3 drafts for next week", "should_trigger": true },
+    { "query": "post about CIOs killing AI pilots", "should_trigger": true },
+    { "query": "help me put together a linkedin post", "should_trigger": true },
     { "query": "review last week's posts", "should_trigger": false },
-    { "query": "what trends should I watch", "should_trigger": false },
     { "query": "set up the plugin", "should_trigger": false },
+    { "query": "what trends are hot this week", "should_trigger": false },
     { "query": "make a quote card", "should_trigger": false },
-    { "query": "how is linkedin's algorithm weighing carousels right now", "should_trigger": false },
-    { "query": "explain the eval rules to me", "should_trigger": false },
-    { "query": "what's my best-performing hook pattern from learnings.db", "should_trigger": false },
-    { "query": "create an image", "should_trigger": false },
-    { "query": "show me drafts I haven't published yet", "should_trigger": false },
-    { "query": "update my voice profile", "should_trigger": false }
+    { "query": "explain the eval rules", "should_trigger": false },
+    { "query": "update my voice profile", "should_trigger": false },
+    { "query": "what's my best-performing hook pattern", "should_trigger": false },
+    { "query": "show me drafts I haven't published", "should_trigger": false }
   ]
 }

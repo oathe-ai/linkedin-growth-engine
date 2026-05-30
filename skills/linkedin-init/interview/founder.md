@@ -2,6 +2,29 @@
 
 Use after primary-audience includes "founder" or "policy" or "investor".
 
+## Suggested topic mix (default — user confirms or edits)
+
+```
+founder-craft-and-mental-health: 25
+fundraising-mechanics:           25
+product-market-fit-and-gtm:      20
+hiring-and-early-team:           15
+policy-and-startup-ecosystem:    15
+```
+
+(Sums to 100. Adjust toward policy if user is in TiE / industry-association leadership; toward fundraising if user is actively raising.)
+
+## Discovery seed queries (used by the peer-discovery subagent)
+
+For founder / VC / policy audiences, seed the web search with:
+- `"${topic_family}" substack`
+- `founder newsletter ${topic_family}`
+- `"${topic_family}" essay writer`
+- `site:substack.com OR site:beehiiv.com "${topic_family}"`
+- `site:linkedin.com/in/ "${topic_family}"` (Google only — never navigate to the result)
+
+Bias toward people actively building/investing (not analysts), and toward thinkers with multi-essay archives (one viral post isn't a footprint).
+
 ## Topic taxonomy
 
 - Fundraising mechanics (term sheets, dilution, valuation)

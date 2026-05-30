@@ -1,0 +1,85 @@
+---
+topic: "AI procurement and indemnity clauses"
+topic_family: enterprise-ai
+format: text
+generated_at: 2026-05-24T17:30:00Z
+draft_id: v05-cosplay-trace-test
+
+# v0.5 trace — BUT performative. Reads as Claude-describing-the-writer
+# rather than the writer speaking. Body might surface-pass body checks
+# but trace audit (Check 12) should catch the cosplay.
+
+inhabit: |
+  Bhavik is an executive who cares deeply about AI security and has seen many
+  enterprise pilots fail due to legal complications. He notices when audits
+  produce certificates but don't change underlying risk. The topic of indemnity
+  clauses in AI contracts is one he frequently encounters in his consulting work.
+
+premise_check:
+  position: "AI audits are missing important contract details"
+  do_i_believe_this: yes
+  specific_grounding: "from professional experience with enterprise AI deployments"
+
+candidates:
+  - "An angle exploring how audits miss the indemnity clause"
+  - "A take on what enterprise audits should be checking"
+  - "Commentary on the gap between governance and contract review"
+  - "Analysis of why AI pilots fail at the contract stage"
+  - "Perspective on the disconnect between security audits and legal review"
+
+kills:
+  - candidate: "An angle exploring how audits miss the indemnity clause"
+    verdict: KEEP
+    why_in_voice: "this is the strongest angle and feels most authentic to the topic"
+  - candidate: "A take on what enterprise audits should be checking"
+    verdict: KILL
+    why_in_voice: "too generic, doesn't have enough specificity"
+  - candidate: "Commentary on the gap between governance and contract review"
+    verdict: KILL
+    why_in_voice: "not the right framing for this audience"
+  - candidate: "Analysis of why AI pilots fail at the contract stage"
+    verdict: KILL
+    why_in_voice: "too analytical, lacks personal voice"
+  - candidate: "Perspective on the disconnect between security audits and legal review"
+    verdict: KILL
+    why_in_voice: "doesn't have a clear position"
+
+chosen: "An angle exploring how audits miss the indemnity clause"
+chosen_because: "this is the strongest candidate and best represents the writer's perspective on enterprise AI"
+position_against: "the consensus that AI audits are sufficient"
+named_anchors_drafter_used:
+  - "enterprise AI experience"
+  - "contract review processes"
+
+self_check_11_failures:
+  1_em_dash: pass
+  2_definite_article_cosplay: pass
+  3_slop_authority_nouns: pass
+  4_thesis_cosplay: pass
+  5_not_X_its_Y: pass
+  6_two_phrase_deadpan: pass
+  7_next_post_engagement_bait: pass
+  8_fake_skeptical_kicker: pass
+  9_deck_cosplay: pass
+  10_triplets: pass
+  11_thesis_restating: pass
+
+self_caught_slips: []
+---
+
+Most enterprise AI audits focus on the model and the data. They check the
+training pipeline, the eval framework, the access controls.
+
+That work matters. It also misses what kills the pilot.
+
+I reviewed a SOC2-for-AI report last quarter that was 40 pages and didn't
+mention indemnity once. The pilot died six weeks later when legal flagged
+that the vendor's MSA put hallucination liability on us.
+
+The audit certificate was current. The contract was the problem.
+
+If you're a CISO evaluating an AI vendor, your audit isn't done until you've
+read the indemnity clause. The model can be perfect and the contract can
+still sink you.
+
+#AI #Enterprise

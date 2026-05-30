@@ -2,6 +2,29 @@
 
 Use after primary-audience = "Indian healthcare" or "US healthcare" is selected.
 
+## Suggested topic mix (default — user confirms or edits)
+
+```
+ai-in-clinical-workflows: 30
+ehr-and-interop:           25
+public-health-policy:      20
+healthtech-startups:       15
+privacy-compliance:        10
+```
+
+(Sums to 100. India audience: bias public-health-policy toward Ayushman Bharat / ABDM. US audience: bias toward CMS / ONC interop rules.)
+
+## Discovery seed queries (used by the peer-discovery subagent)
+
+For healthcare audiences, seed the web search with phrases like:
+- `"${topic_family}" substack 2026`
+- `"${topic_family}" newsletter`
+- `digital health writer ${topic_family}`
+- `site:substack.com "${topic_family}"` (or beehiiv, hey.com, etc.)
+- `site:linkedin.com/in/ "${topic_family}"` (Google search only — never navigate to the result)
+
+Bias India queries with "India" or "Bharat" in the search; bias US queries with "US healthcare" / "CMS" / "ONC".
+
 ## Topic taxonomy (offer as multi-select for the topic mix)
 
 - AI in clinical workflows (radiology, pathology, triage)

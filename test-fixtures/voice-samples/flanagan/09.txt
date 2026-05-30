@@ -1,0 +1,22 @@
+Marketers keep emailing me: "What skills should I master before I lose my job to AI?" - My answer is below so that everyone can read.
+
+First, AI is disrupting every field, not just marketing. I believe AI *might* mean smaller marketing teams, but more of them, because AI leads to many new startups being created. 
+
+But it's 100% going to change what marketing skills are valuable.
+
+ChatGPT has only existed for 3 years, and look what's changed already:
+
+- SEO has been heavily disrupted; the value is moving to AI engines; marketers need a new set of skills so their product/service appears in answers. 
+- Google's AI Max automates paid marketing work. It expands keywords. It generates ad copy. It selects the best landing pages for user intent
+- Educational content used to grow leads. That traffic is gone. It disappeared into the AI abyss. Influence content matters more now.
+
+If I were building a marketing career for the AI-era, here are foundational skills I'd focus on:
+
+1. Curiously: Not a marketing skill, but having a curious mind has never been so important. 
+2. Prompt Engineer / LLM as a Partner: ChatGPT/Claude/Gemini can be incredible partners. But you need to be skilled at prompting, context, and the tools themselves, e.g., all their features, Projects, Custom GTPs, Claude Skills, Gemini Gems, etc.
+3. Code-powered lead magnets: Marketers used to create downloadable PDFs and ebooks. Now they build interactive tools. Vibe-coding turns content into software.
+4. AI Agentic Workflows: Marketers are automating large parts of their role. On MATG, we've had guests who've built an AI social media team, creative teams, and more. They now have way more time to invest in the craft and elevate their results above the noise.
+5. Human-led Content: Educational SEO content is dead. Swallowed by AI. Content that builds influence matters more. Content with personality. Hot takes. Stories only you can tell. Build influence, not page views.
+6. Product/Brand Storytelling: AI leads to so much more competition. You need to craft narratives that resonate. Show transformation. Build emotional connection. Story is your moat.
+
+New skills to learn = opportunities to accelerate career quickly.

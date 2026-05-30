@@ -1,0 +1,7 @@
+Another big day for AI interoperability. Today, OpenAI announced the ability to connect your Box content, securely, into ChatGPT when you do any kind of search query. This expands our integration from the prior announcement of Deep Research in ChatGPT supporting Box, and is a breakthrough new way to work with your enterprise unstructured data.
+
+This is a big deal because AI interoperability is going to be one of the most important topics in software in the coming years. As we have AI Agents that can execute complete workflows for us across our enterprise, the ability for these AI Agents to access external data and tools is fundamental. OpenAI’s push towards openness here is a great example of what the future is going to look like.
+
+Now, Box is integrated with ChatGPT across a range of Content + AI use-cases. For instance, if you’re looking for specific content to prepare for a meeting, doing deep research on critical customer insights for a marketing strategy, or need to be able to combine answers from your corporate data with external (web) information, this is now possible.
+
+We’re incredibly excited to be working with OpenAI on driving more openness between AI systems. This updated feature is available on ChatGPT Teams and Enterprise Editions, and the Deep Research connector is available for Plus, Pro, Teams, and Enterprises. You can learn more here: https://lnkd.in/grHedC95

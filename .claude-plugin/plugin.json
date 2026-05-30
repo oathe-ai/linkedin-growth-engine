@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.claude.com/en/docs/claude-code/schemas/plugin.schema.json",
   "name": "linkedin-growth",
-  "version": "0.1.0",
+  "version": "0.5.6",
   "description": "Voice-matched, compliant LinkedIn drafting + publishing + learning assistant. Runs on your machine, posts via the official LinkedIn API, learns from your engagement. No browser automation on linkedin.com.",
   "author": {
     "name": "Shez Malik",
@@ -10,84 +10,62 @@
   "license": "MIT",
   "homepage": "https://github.com/shez/linkedin-growth",
   "keywords": ["linkedin", "content", "drafting", "publishing", "social", "growth"],
-  "userConfig": [
-    {
-      "key": "linkedin_client_id",
+  "userConfig": {
+    "linkedin_client_id": {
       "type": "string",
+      "title": "LinkedIn Client ID",
+      "description": "LinkedIn Developer app Client ID. Create one at https://developer.linkedin.com/ and request the 'Share on LinkedIn' product (auto-approved).",
       "sensitive": true,
-      "required": true,
-      "prompt": "LinkedIn Developer app Client ID. Create one at https://developer.linkedin.com/ — request the 'Share on LinkedIn' product (auto-approved)."
+      "required": true
     },
-    {
-      "key": "linkedin_client_secret",
+    "linkedin_client_secret": {
       "type": "string",
+      "title": "LinkedIn Client Secret",
+      "description": "LinkedIn Developer app Client Secret. Found alongside the Client ID on your dev app's Auth tab.",
       "sensitive": true,
-      "required": true,
-      "prompt": "LinkedIn Developer app Client Secret. Found alongside the Client ID on your dev app's Auth tab."
+      "required": true
     },
-    {
-      "key": "linkedin_redirect_uri",
+    "linkedin_redirect_uri": {
       "type": "string",
-      "default": "http://localhost:8765/callback",
-      "prompt": "OAuth redirect URI. Must EXACTLY match what you set on the LinkedIn dev app's Auth tab. Default works on most setups."
+      "title": "OAuth redirect URI",
+      "description": "Must exactly match the redirect URI configured on your LinkedIn dev app's Auth tab. Default works for most setups.",
+      "default": "http://localhost:8765/callback"
     },
-    {
-      "key": "user_timezone",
+    "user_timezone": {
       "type": "string",
-      "default": "America/Los_Angeles",
-      "prompt": "IANA timezone for scheduled jobs (e.g. America/New_York, Asia/Kolkata, Europe/London)."
+      "title": "Timezone",
+      "description": "IANA timezone for scheduled jobs (e.g. America/New_York, Asia/Kolkata, Europe/London).",
+      "default": "America/Los_Angeles"
     },
-    {
-      "key": "enable_imessage_signal",
+    "enable_imessage_signal": {
       "type": "boolean",
-      "default": false,
-      "prompt": "Allow the trends skill to read peer-shared LinkedIn URLs from your iMessage history (chat.db)? Local-only, never leaves your machine."
+      "title": "iMessage signal (opt-in)",
+      "description": "Allow the trends skill to read peer-shared LinkedIn URLs from your iMessage history (chat.db). Local-only, never leaves your machine.",
+      "default": false
     },
-    {
-      "key": "enable_browser_history",
+    "enable_browser_history": {
       "type": "boolean",
-      "default": false,
-      "prompt": "Allow the trends skill to read LinkedIn URLs from your Safari/Chrome browsing history? Surfaces what you organically read this week."
+      "title": "Browser history signal (opt-in)",
+      "description": "Allow the trends skill to read LinkedIn URLs from your Safari/Chrome browsing history.",
+      "default": false
     },
-    {
-      "key": "enable_browser_bookmarks",
+    "enable_browser_bookmarks": {
       "type": "boolean",
-      "default": false,
-      "prompt": "Allow the trends skill to read your Safari/Chrome LinkedIn bookmarks?"
+      "title": "Browser bookmarks signal (opt-in)",
+      "description": "Allow the trends skill to read your Safari/Chrome LinkedIn bookmarks.",
+      "default": false
     },
-    {
-      "key": "safari_history_db_path",
+    "safari_history_db_path": {
       "type": "file",
-      "default": "~/Library/Safari/History.db",
-      "prompt": "Path to Safari History.db (only needed if enable_browser_history is true)."
+      "title": "Safari history DB path",
+      "description": "Only used if Browser history signal is enabled.",
+      "default": "~/Library/Safari/History.db"
     },
-    {
-      "key": "chrome_history_db_path",
+    "chrome_history_db_path": {
       "type": "file",
-      "default": "~/Library/Application Support/Google/Chrome/Default/History",
-      "prompt": "Path to Chrome History DB (only needed if enable_browser_history is true)."
-    },
-    {
-      "key": "linkedin_access_token",
-      "type": "string",
-      "sensitive": true,
-      "internal": true
-    },
-    {
-      "key": "linkedin_refresh_token",
-      "type": "string",
-      "sensitive": true,
-      "internal": true
-    },
-    {
-      "key": "linkedin_token_expires_at",
-      "type": "string",
-      "internal": true
-    },
-    {
-      "key": "linkedin_person_urn",
-      "type": "string",
-      "internal": true
+      "title": "Chrome history DB path",
+      "description": "Only used if Browser history signal is enabled.",
+      "default": "~/Library/Application Support/Google/Chrome/Default/History"
     }
-  ]
+  }
 }

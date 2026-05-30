@@ -47,7 +47,13 @@ Each rule below has: a name, a check (programmatic OR judge-prompt), and a fail 
 - **Check**: regex/heuristic on first 200 chars.
 - **Fail action**: regenerate the opening.
 
-## R6. AI-slop blocklist — anti-detection
+## R6. AI-slop blocklist — anti-detection  [v0.2: MOVED to persona.md self-knowledge]
+
+**Status in v0.2:** the blocklist content has moved into `persona.md`'s "When you slip back into LLM-default, you catch it" section, where it's framed as the writer's own self-detection rather than an external regenerate-gate. The empirical failure mode in v0.1: when R6 fired and the drafter regenerated, the rewrite produced an even more LLM-mean draft (the writer was Claude-trying-to-pass-an-audit; satisfying the constraint made the writing more average, not more human). As persona self-knowledge, the writer catches the slip *before* writing the line.
+
+The reference content below is retained as the canonical source — `persona-composer` reads this file at init to populate the persona's self-detection section.
+
+
 
 Reject drafts containing any of these phrases (case-insensitive):
 
@@ -79,7 +85,13 @@ Also reject the structural pattern of "three-clause balanced sentence with semic
 - **Check**: regex blocklist + structural heuristic.
 - **Fail action**: regenerate, prompt the drafter with a list of forbidden tokens it just used.
 
-## R7. Voice match (judge-prompt)
+## R7. Voice match (judge-prompt)  [v0.2: DEPRECATED]
+
+**Status in v0.2:** removed. Persona embodiment replaces judge-based voice match — when `linkedin-post` opens with "load persona.md and INHABIT it," the drafter IS the writer and voice match becomes tautological. Asking a judge "how well does Claude-pretending-to-be-the-user match Claude-describing-the-user" added noise without signal in v0.1 testing (all drafts scored 4+/5 and still read as LLM slop).
+
+The runtime drafter no longer invokes a voice-match judge. Voice is the writer's job because the writer IS them. Refinement happens weekly via `persona-refiner` based on user feedback and engagement signal, not per-draft via judge prompts.
+
+(Original v0.1 spec retained below for reference:)
 
 - A separate Claude invocation rates the draft 1–5 against `voice-profile.md`.
 - Minimum acceptable score: 4 (user-overridable in user-specific layer).

@@ -1,0 +1,15 @@
+Most enterprise "AI assurance" programs change zero failure modes.
+
+I've watched a few of these now. The pattern is identical: 6-month SOC2-for-AI engagement, $250k of consulting time, a 40-page attestation report.
+
+The audit measured none of the things that actually break LLM deployments in production.
+
+Attestation theater asks: governance committee, model card, deprecation policy. Real assurance asks: what happens when an attacker controls the input, the retrieved doc, or the tool output.
+
+Both produce certificates. Only one produces safety.
+
+If you're a CISO buying AI governance, the diagnostic is one question: show me the eval that would fail if the model changed underneath us next Tuesday.
+
+The boring teams already shipped that eval. The expensive ones shipped a binder.
+
+#AIGovernance #AISecurity

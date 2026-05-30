@@ -1,0 +1,47 @@
+---
+topic: "The off-prem move nobody talks about — the 6–18 month productivity dip during cutover, not the infrastructure savings"
+topic_family: legacy-modernization-and-data
+format: text
+generated_at: 2026-05-24T17:30:00Z
+draft_id: 2026-W21-03-off-prem-change-mgmt-cost
+iteration: 2
+research_bundle: research/2026-W21-off-prem-change-mgmt-cost.md
+critic_grade: pass
+critic_iterations: 2
+prior_critic_grade: revise
+prior_critic_fixes_applied:
+  - broke opener triplet by collapsing 3 parallel fragments into 2 sentences + a longer trailing clause per Rule 2
+  - replaced broadcast closer with next-concrete-move close (productivity-recovery curve as the slide Bhavik would add) per Rule 5
+  - trimmed second borderline triplet ("not the bake-off, not the SOW signing, not the cutover rehearsal") to two items
+critic_critique:
+  contrarian_thesis: "The TCO/infrastructure-savings frame for off-prem migration success is wrong, and so is the Reis 74%-failure-rate frame — both miss that the 26% who complete pay a 6–18 month productivity tax that's invisible to the deck."
+  named_anchors_used:
+    - "Unit4 — 12-year deployment, off-prem in eight months"
+    - "Week-three steering committee (writer_anchor scene)"
+    - "Finance close +3 days; AP/AR missed SLA twice; reports library 60% broken"
+    - "Run-rate dropped 38% on schedule"
+    - "Reis ~74% legacy modernization failure rate (peer #2)"
+  rule_violations: []
+  soft_flags:
+    - "Optional polish: 'the new run-rate justified everything' is the one abstract beat — could tighten to 'paid back the 18-month tax' if that framing fits what actually happened"
+position_against: "The vendor + analyst deck doctrine that off-prem migration success = infrastructure savings + retired servers + cut run-rate. AND the Reis-camp failure-rate fixation that leaves the productivity tax on the 'successful' 26% unmeasured."
+position_for: "The 26% who complete the migration pay a 6–18 month productivity tax that's invisible to the TCO model. Week three of cutover is when the decision really happens — and nobody put that line on the deck."
+shape: Acosta neg-neg-pos reframe
+---
+
+Twelve years on Unit4. We took it off-prem in eight months. The steering committee was thrilled at week one — that lasted until week three.
+
+By week three: finance close ran three days long. AP/AR cycles missed SLA twice in a row. The reports library was 60% broken — not because the migration was bad, but because every analyst had a downstream Excel chain that didn't know the new schema yet.
+
+Here's what we wished we'd told the room at week three:
+
+It's not the failure rate. (~74% of legacy modernizations fail. We didn't.)
+It's not the infrastructure savings. (Those landed. Run-rate dropped 38% on schedule.)
+
+It's the 6–18 months in between, where the business runs at 70% while everyone re-learns their job — and nobody put that line on the deck.
+
+The TCO model treats cutover as a switching cost. It's a productivity tax, and most of it is paid by the people who didn't get a vote on the migration date.
+
+We didn't pull the plug. We pushed through. Eighteen months later the new run-rate justified everything. But week three was the room where the decision really happened — not the bake-off, not the SOW signing.
+
+If I were back in that week-three room, the first slide I'd put on the wall would be a productivity-recovery curve with the 70% trough named.

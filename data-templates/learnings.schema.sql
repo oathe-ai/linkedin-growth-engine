@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS posts (
   draft_id TEXT,
   eval_results_json TEXT,
   notes TEXT,
+  persona_fit_notes TEXT,                -- v0.2 — captured during /linkedin-review step 4.5
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -60,7 +61,7 @@ CREATE TABLE IF NOT EXISTS schema_meta (
   value TEXT NOT NULL
 );
 
-INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('schema_version', '1');
+INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('schema_version', '2');
 INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('initialized_at', datetime('now'));
 
 CREATE INDEX IF NOT EXISTS idx_posts_ts ON posts(ts);

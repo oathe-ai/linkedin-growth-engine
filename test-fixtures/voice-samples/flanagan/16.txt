@@ -1,0 +1,23 @@
+How to write better LinkedIn posts with AI
+
+Step 1: Don't say "LinkedIn" anywhere in your prompt.
+
+First, I'm not advocating for using AI to create LinkedIn posts. AI is a great writing assistant. Not a tool to create and publish content. 
+
+However, this tip offers an interesting approach to consider when using LLM models for writing.
+
+A significant portion of the content on LinkedIn sucks. That's what's in the LLM's training set, so it will attempt to give you content that sucks if asked for a "post for LinkedIn". 
+
+Instead, consider micro-prompts for each part of your post vs. asking it to provide content for a specific platform e.g. 
+
+Give the LLM your post idea + first draft and iterate on each part of the post with these kind of micro-prompts: 
+
+"Give me a vivid, sensory-rich opening scene that places the reader in a moment of challenge I described in the post."
+
+"Create an internal monologue revealing the doubts and fears readers will have about this change."
+
+"Create a climactic moment where the outcome becomes clear"
+
+"Give me a clear and concise reflection on how this experience will change the reader, personally and professionally."
+
+Micro-prompts are a great way to iterate on all parts of your post and get great suggestions vs. creating one prompt to produce an entire post.

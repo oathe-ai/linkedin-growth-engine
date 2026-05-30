@@ -1,0 +1,53 @@
+---
+topic: "GenAI pilot procurement gridlock — pilots stall on procurement/legal/risk, not the model layer"
+topic_family: enterprise-ai-and-automation
+format: text
+generated_at: 2026-05-24T17:30:00Z
+draft_id: 2026-W21-02-genai-procurement-gridlock
+iteration: 2
+research_bundle: research/2026-W21-genai-procurement-gridlock.md
+critic_grade: pass
+critic_iterations: 2
+prior_critic_grade: revise
+prior_critic_fixes_applied:
+  - named engagement types for each of the three pilots (Snowflake RAG / QA automation copilot for Sabre / contact-center summarizer) per Rule 1
+  - added week-three InfoSec questionnaire scene anchor per Rule 3
+  - named Linas Beliūnas as services-as-software foil per critic rec 2
+critic_critique:
+  contrarian_thesis: "The pilot stalls at the contract — specifically the indemnity clause for hallucinated output — not at the model layer; cycle-time KPI in 2026 is weeks-from-greenlight-to-MSA, not model evaluation."
+  named_anchors_used:
+    - "Linas Beliūnas services-as-software riff (specific_events #4, dated 2026-05-22)"
+    - "Three engagements / 11-week contract anchor (topics.md writer_anchor)"
+    - "Snowflake-side RAG build (engagement type 1)"
+    - "QA-automation copilot for Sabre integration suite (engagement type 2)"
+    - "Contact-center summarizer (engagement type 3)"
+    - "Week-three InfoSec questionnaire with twelve net-new items, client-email corpus disclosure miss (scene anchor)"
+  rule_violations: []
+  soft_flags:
+    - "Three-fragment opener rhythm is the most LLM-shaped beat — items non-interchangeable so it passes Rule 2 swap-test but consider expanding one item with a single concrete detail to break rhythm"
+    - "Sabre is named (Rule 7 ambiguity): persona itself uses 'Sabre or Unit4 engagement' as illustrative example, suggesting Sabre is treated as platform/integration target not a client. Verify before publishing."
+position_against: "The LinkedIn consensus that model choice is what makes or breaks a GenAI pilot. Adjacent: Linas Beliūnas's services-as-software thesis assumes the contract gets signed — the contract is exactly where pilots die."
+position_for: "The pilot stalls at the contract, not the model. The clause that kills the most pilots is the indemnity carve-out for hallucinated output. Cycle-time KPI in 2026 is weeks-from-greenlight-to-MSA."
+shape: Acosta neg-neg-pos reframe
+---
+
+Three pilots in the last year. A Snowflake-side RAG build. A QA-automation copilot for a Sabre integration suite. A contact-center summarizer.
+
+Each model swap took less than a day. Each contract took eleven weeks.
+
+The consensus blames the model.
+
+It's not the model.
+It's not the prompt.
+
+It's the indemnity clause for hallucinated output. Then the data-residency carve-out. Then the IP ownership question on any fine-tune that touches client data. Then the InfoSec questionnaire that came back, on the second pilot, with twelve net-new items in week three — because nobody briefed legal that the corpus included client emails.
+
+By the time the contract is executed, the technical greenlight is three procurement teams ago.
+
+The cycle-time KPI for a GenAI pilot in 2026 isn't model evaluation. It's weeks-from-greenlight-to-MSA. The clause that kills more pilots than any other is indemnity for model output.
+
+Linas Beliūnas keeps writing that services-as-software is the new shape of the industry. Services-as-software assumes the contract gets signed. The contract is exactly where pilots die.
+
+For CIOs who've executed a GenAI MSA since January: which clause held you longest, indemnity or data-residency?
+
+#enterpriseAI

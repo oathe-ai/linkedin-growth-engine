@@ -23,10 +23,14 @@ fi
 current_version=$(sqlite3 "$DB_PATH" "SELECT value FROM schema_meta WHERE key='schema_version'" 2>/dev/null || echo "0")
 echo "[db-migrate] current schema_version=$current_version"
 
-# Future migrations land here:
-# if [ "$current_version" -lt 2 ]; then
-#   sqlite3 "$DB_PATH" < "$PLUGIN_ROOT/data-templates/migrations/002-name.sql"
-#   sqlite3 "$DB_PATH" "INSERT OR REPLACE INTO schema_meta VALUES ('schema_version', '2')"
-# fi
+# v0.2 — add posts.persona_fit_notes column (captured during /linkedin-review)
+if [ "$current_version" -lt 2 ]; then
+  if ! sqlite3 "$DB_PATH" "SELECT persona_fit_notes FROM posts LIMIT 0" >/dev/null 2>&1; then
+    echo "[db-migrate] applying v2: ALTER TABLE posts ADD COLUMN persona_fit_notes TEXT"
+    sqlite3 "$DB_PATH" "ALTER TABLE posts ADD COLUMN persona_fit_notes TEXT"
+  fi
+  sqlite3 "$DB_PATH" "INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('schema_version', '2')"
+  echo "[db-migrate] v2 applied"
+fi
 
 echo "[db-migrate] up to date"

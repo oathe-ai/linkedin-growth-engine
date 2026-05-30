@@ -1,0 +1,23 @@
+We're going to need new metrics to define what 'success' is in b2b marketing.
+
+The number one question I get asked by marketers about AI isn't on Agents, or Prompting; it's "How do I show the value of marketing to my CEO?"
+
+Over the past 10 years, most b2b marketing was a mix of SEO, paid advertising & marketing automation. Highly measurable. 
+
+SEO is moving into LLMs, and is measured via share of voice vs. measurable clicks. Less measurable. 
+
+Since ChatGPT, it's estimated the cost per click has increased between 50% to 100%. More paid budget will switch from direct response advertising to brand advertising. Less measurable. 
+
+With AI and agents, marketers can also automate work they weren't previously able to - sales prospecting, sales discovery & qualification, and enable sellers with AI functionality to improve close rates. 
+
+These improve deal velocity, shorten time to close, should increase deal to closed-won rates, and give sales time back to increase productivity.
+
+These aren't typical metrics associated with marketing teams. It means we need new marketing dashboards.
+
+- Grow Influence (indirect metrics): through brand search volume, share of voice in LLMs, impressions/engagement via brand advertising, and impressions/engagement via creator partnerships.
+
+- Grow Demand (direct metrics): Direct response advertising, SEO transactional, prospecting. 
+
+- Grow Revenue: Deal Velocity (close deals faster, in fewer touches), Closed-won rates (increase pipeline quality with better discovery/qualification), time back to reps.
+
+In the AI era, marketing can drive more value. We need the right metrics to show how.

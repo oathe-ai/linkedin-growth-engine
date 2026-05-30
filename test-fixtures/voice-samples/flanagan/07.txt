@@ -1,0 +1,13 @@
+Claude helped to develop the number one app on Producthunt
+
+It's a preview of how AI will reshape the software industry.
+
+Claude didn't just help build the app; it gave the owner the idea for it. The owner wanted to find ideas to help his wife's writing coaching business.
+
+Claude gave a bunch of ideas, including this one, and then the founder used AI tools to build and launch the product in a day.
+
+Over the holidays, I built a scheduling app using Replits AI agent to help my partner and I plan our day around our 11-month-old daughter. I could have used Google Cal or bought a scheduling app, but I had custom needs that were unique to us, so I created my own. 
+
+The average user gets 80% of their usage of software products from 20% of the features. There's a huge market for niche software tailored to small groups of people with custom needs. With the cost of coding getting incredibly cheap because of AI, we'll see those needs get met by a growing number of founders.
+
+The rise of niche software custom-built from one user to small groups of users with bespoke needs will be one of the biggest trends in 2025.

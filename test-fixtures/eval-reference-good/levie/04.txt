@@ -1,0 +1,17 @@
+At Box, we spend a lot of time testing Box AI with new models on unstructured data to see what they perform well at in real areas of knowledge work.
+
+As we've seen from the benchmarks, GPT-5 offers a meaningful jump in capability over GPT-4.1 in reasoning, math, logic, coding, and other areas of work. Here are a few examples of where those improvements come into play in the real world:
+
+*GPT 5 contextualizes information better. When doing data extraction like the final USD amount on an invoice without currency labels but with an address in London, GPT 5 correctly responds needing a conversion rate from USD to GBP. In comparison, GPT 4.1 saw the final bill and returned it, assuming the currency (incorrectly).
+
+* GPT-5 delivers better multimodal analysis. For a public company’s annual filing, GPT-5 is asked to isolate a cell in a table from an image showing changes in company’s equity components. The top of the table clarifies that all share amounts are in thousands, and GPT-5 clearly states this conversion, whereas GPT-4.1 does not, getting confused given the table says stock and the legend says shares.
+
+* GPT-5 performs better with high levels of prompt and data complexity. When doing data extraction on a resume for all job start dates, job position names, and employer names, GPT-5 was able to pull out every piece of data while GPT-4.1 seems to get overwhelmed and didn’t extract the same fields given the size of the prompt and complexity of the document.
+
+* GPT-5 is much more clear and explicit in its answers. In an outsourcing agreement with 6 different services explicitly discussed, when asked about “the 5 specific services in the contract,” GPT-5 will return the first 5 and ask if it was intentional that the sixth wasn’t asked about. In comparison, GPT-4.1 simply returned the first 5 without any further caveats, which can lead to downstream confusion for the user.
+
+* GPT-5 is better at data interpretation in complex fields. For a flow cytometry chart, typically used in immunology, GPT-5 correctly identified a high proportion of dead cells and gave plausible root causes that might lead to the situation while GPT-4.1 gave minimal reasoning, needing further confirmation to have any guesses from raw data.
+
+These improvements in math, reasoning, logic, and quality of responses in longer context windows are incredibly helpful to end-users in daily work, but they will show up even more with longer running AI agents, especially when there's no human in the loop to verify the information at each step.
+
+It's awesome to see these improvements keep coming in the latest crop of AI models as this will lead to AI agents able to be used in incrementally more mission critical areas of work.

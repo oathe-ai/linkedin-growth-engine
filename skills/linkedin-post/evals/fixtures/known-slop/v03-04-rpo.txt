@@ -1,0 +1,47 @@
+---
+topic: "RPO at global scale isn't about cost — it's about cycle time (week 3 vs week 11 ramp)"
+topic_family: talent-and-rpo
+format: text
+generated_at: 2026-05-24T17:30:00Z
+draft_id: 2026-W21-04-rpo-cycle-time
+iteration: 2
+research_bundle: research/2026-W21-rpo-cycle-time.md
+critic_grade: pass
+critic_iterations: 2
+prior_critic_grade: revise
+prior_critic_fixes_applied:
+  - replaced broadcast closer with next-concrete-move close (next Nyne intake deck leads with candidate-flow chart, not cost table) per Rule 5
+  - retained line-22 triplet (passes strict Rule 2 swap-test — items escalate from operational → period → contractual)
+critic_critique:
+  contrarian_thesis: "Procurement is wrong to evaluate RPO on cost-per-hire against an internal recruiter — the actual unit of value is cycle time measured in qualified-candidates-per-week, making RPO a delivery-date instrument rather than a recruiting one."
+  named_anchors_used:
+    - "W21-01 continuity callback ('how RPO actually works at global scale')"
+    - "Tomasz Tunguz services-as-software thesis"
+    - "Robot Framework automation engineer req (Nyne RPO operator anchor)"
+    - "Selenium / CI-CD bench (Nyne delivery stack)"
+    - "Next Nyne intake deck (concrete next move)"
+  rule_violations: []
+  soft_flags:
+    - "Line 22 triplet 'a slipped go-live, a missed quarter, a renegotiated SOW' passes swap-test but is borderline — could drop 'a missed quarter' as weakest middle term if tightening further"
+position_against: "Procurement doctrine that RPO is a cheap-recruiters-offshore line item, evaluated on cost-per-hire vs. an internal recruiter."
+position_for: "Cycle time is the actual unit of value, quantifiable in weeks. RPO is a delivery-date instrument, not a recruiting instrument. The buyer still procuring on cost-per-hire is pricing on the old unit."
+shape: Acosta method-scaffold (number-anchored opener)
+continuity: callback to W21-01 ("how RPO actually works at global scale" was the promise); reuse Tomasz Tunguz services-as-software frame once
+---
+
+Week three vs week eleven.
+(That's the gap between an RPO ramp and an in-house enterprise recruiting function on the same Robot Framework automation engineer req.)
+
+Procurement still buys RPO on cost-per-hire. Eight weeks of compounded delay on a niche enterprise role isn't a cost-per-hire number — it's a slipped go-live, a missed quarter, a renegotiated SOW.
+
+Here's the math:
+
+1. In-house: JD ratification → intake → ATS template debate → approval chain → sourcer ramp → first-pass screens. First qualified Robot Framework profile around day fifty.
+2. RPO: pre-loaded sourcing playbook against an existing Robot Framework / Selenium / CI-CD bench. First qualified profile by day fifteen. Three more by day twenty-one.
+3. The unit of value isn't dollars-per-hire. It's qualified-candidates-per-week.
+
+Tomasz Tunguz keeps writing that services labor is being repriced as software. RPO is the same repricing on the talent side — the buyer still measuring in cost-per-hire is pricing on the old unit.
+
+I said in the last post I'd come back to how RPO actually works at global scale. This is the operating math.
+
+The next Nyne intake deck is going to lead with the week-by-week candidate-flow chart, not the cost table. We'll see if procurement reads the new unit.

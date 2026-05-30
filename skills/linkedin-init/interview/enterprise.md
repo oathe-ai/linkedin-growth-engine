@@ -2,6 +2,29 @@
 
 Use after primary-audience = "US enterprise" or "enterprise modernization" is selected.
 
+## Suggested topic mix (default — user confirms or edits)
+
+```
+enterprise-llm-adoption:    30
+legacy-modernization:       20
+saas-economics-pricing:     20
+b2b-buyer-journey:          15
+finops-and-ai-math:         15
+```
+
+(Sums to 100. Adjust for IT-services / consulting bent vs product-SaaS bent — the latter weights saas-economics higher.)
+
+## Discovery seed queries (used by the peer-discovery subagent)
+
+For enterprise / B2B-tech audiences, seed the web search with:
+- `"${topic_family}" substack`
+- `"${topic_family}" newsletter 2026`
+- `enterprise ${topic_family} writers`
+- `site:substack.com OR site:beehiiv.com "${topic_family}"`
+- `site:linkedin.com/in/ "${topic_family}"` (Google only — never navigate to the result)
+
+Bias toward operator-voices (current/former practitioners) over pure analysts.
+
 ## Topic taxonomy
 
 - Enterprise LLM adoption (deployment, governance, ROI)

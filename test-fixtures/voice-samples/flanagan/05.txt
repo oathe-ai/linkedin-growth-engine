@@ -1,0 +1,15 @@
+OpenAI just quietly demoed a new agent - a Sales Agent. It's their first real B2B agent. Here's how it works.
+
+The demo shows:
+
+- A customer fills in a Contact Sales form
+- that contact details come into the OpenAI task pane as a lead
+- Sales agent calls a number of tools
+- The tool enrich_lead runs a Deep Research on the lead to fill in the information like role information, sector, company size, etc
+- It calls get_calendar_availability to check timeslots available to set a meeting
+- It calls send_email to draft an email to schedule the meeting
+- ends Task
+
+We're going to see OpenAI, Claude, and Google launch more vertical AI agents this year - this is huge for the future B2B.
+
+Here's the two min demo for people who want to watch themselves:
