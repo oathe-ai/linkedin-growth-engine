@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.claude.com/en/docs/claude-code/schemas/plugin.schema.json",
   "name": "linkedin-growth",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Voice-matched, compliant LinkedIn drafting + publishing + learning assistant. Runs on your machine, posts via the official LinkedIn API, learns from your engagement. No browser automation on linkedin.com.",
   "author": {
     "name": "Shez Malik",
