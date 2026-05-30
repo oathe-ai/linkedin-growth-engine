@@ -231,6 +231,18 @@ When the drafter writes a line that follows ANY forbidden pattern above, the
 self-check (Gate 6) should catch it before the critic does. This section
 defines the smell test.]
 
+[Then add a "## How to actually sound human (from what works)" block with these
+moves (lifted from the twitter-growth-engine voice guide, adapted to executive
+register): (1) Add NEW information or don't post — the deadliest failure is a
+post that feels like a take but just renames what the reader already knows in
+operator-framing ("more governance isn't your fix, governance that knows X is");
+(2) Reframe first — rename the thing so it sticks ("GitHub is the world's most
+honest secrets manager"); (3) Use an analogy a non-expert gets (barbecue, not
+conference); (4) Say it out loud — would you say this to a friend over a drink,
+or is it panel-speak; (5) One idea, kill the last sentence; (6) Vary your move
+across posts — story / one-liner / reframe / question / teardown, never the same
+skeleton twice. These are register-agnostic; keep them verbatim in spirit.]
+
 ## Three of your own posts
 
 [Three sample posts from voice_samples/, verbatim. For peer-blend: AT LEAST

@@ -242,12 +242,37 @@ The persona's principle: "if a sentence does not deliver value it should be cut.
 - `pass`: confident, punchy, no fake-granular cosplay, no empty maxims.
 - `fail`: name the offending line and the fix, one line.
 
-- `pass`: post reads as observational — describes events, names specifics, lets implications land. No performative judgment-language. No "X isn't Y, X is Z" reframes. No punchy-maxim closers.
-- `fail`: any sentence reads as analyst-take rather than operator-observation. Capture verbatim and propose an observational rewrite. Example: "the buyer who signs without disambiguation is buying liability" → "when we got to week 14, nobody knew who approved what."
+### Check 17 — Restating in analytical costume (the new-information test)
 
-### Check 17+ — Audience-specific (from persona)
+**This is the humanness gate. The most important one for "doesn't sound human."**
 
-If `persona_path` has rule 17+ (e.g., healthcare audience compliance), check those too. Same `pass | fail | n/a` shape with reasoning_trace.
+**Judge-prompt:** After reading the news hook, what does the reader NOT already know? Then read the post's "insight." Does it ADD that new thing — or does it just rename the obvious in sharp operator-framing?
+
+Restating-in-costume (FAIL) — feels like a take, says nothing new:
+- "More governance isn't your fix. Governance that knows reversible from irreversible is your fix."
+- "You can buy connectivity. You still have to name an owner."
+- "Nobody owns it" applied to a problem everyone already knows is an ownership problem.
+
+Real new information (PASS) — a reframe, a concrete example, a specific number, a named scene, or a sticky rename the reader didn't have:
+- a renamed concept that sticks ("GitHub is the world's most honest secrets manager")
+- a concrete scene only this writer saw
+- a non-obvious mechanism or a count
+
+- `pass`: the post gives the reader something they didn't have after reading the news.
+- `fail`: it renames the obvious. Say what's being restated and what new angle would fix it. This is the check that was missing — be strict.
+
+### Check 18 — Barbecue test + would-you-save-it (final humanness gate)
+
+**Judge-prompt:** Two quick reads.
+1. **Barbecue / say-it-out-loud:** would a real person say these sentences to a smart friend over a drink? Or is it conference-panel speak? "Whose phone rings when it breaks" = talking. "An accountability bill skipped at signature" = panel.
+2. **Save-it:** would a reader screenshot this, send it to a colleague, or think "this person actually knows"? Or does it just scroll past as another competent take?
+
+- `pass`: sounds like talking AND a reader would save/send it.
+- `fail`: conference-speak, or competent-but-forgettable. Name the line that's performing instead of talking.
+
+### Check 19+ — Audience-specific (from persona)
+
+If `persona_path` has rule 19+ (e.g., healthcare audience compliance), check those too. Same `pass | fail | n/a` shape.
 
 ## Check 12 — Trace audit (v0.5 NEW — judges drafter's CoT frontmatter)
 
@@ -310,7 +335,7 @@ Read persona's "What you sound like" section. Does it indicate the source creato
 
 ## Grading (v0.5.4 with Checks 15/16 + 13/14 + Check 12 trace audit)
 
-- **pass** — zero `fail` on Checks 1–11 AND zero fail on Checks 13–16 (sentence-must-earn + opener quality + sentence complexity + punchy-analyst register) AND Check 12 `overall_trace_grade: pass` AND ≥1 named anchor used (Check B) AND a nameable contrarian thesis (Check A).
+- **pass** — zero `fail` on Checks 1–18 (incl. the humanness gates 17 analytical-costume + 18 barbecue/save-it) AND Check 12 `overall_trace_grade: pass` AND ≥1 named anchor used (Check B) AND a nameable contrarian thesis (Check A). Checks 17 and 18 are the ones that catch "doesn't sound human" — a draft that fails either is not a pass no matter how clean the tells.
 - **revise** — 1–3 fails total across Checks 1–16, OR Check 12 `overall_trace_grade: suspect|fail`, OR Check A flag (consensus thesis). Send back to drafter with specific failures + spans + the persona's rewrite rule per failure. When Check 12 fails, the trace fix takes priority. When Check 14 (opener) or Check 15 (sentence complexity) fail, fix those first — they shape everything else. When Check 16 (punchy-analyst) fails, the whole tone needs an observational rewrite.
 - **reject** — 4+ fails total across Checks 1–16, OR Check A flag is "unnameable thesis", OR Check 13 fail with >40% of sentences failing must-earn, OR Check 15 fail on >50% of sentences (whole post is too dense), OR the draft is fundamentally off-topic. Surface to user. Don't loop.
 
@@ -341,6 +366,8 @@ checklist:
   14_opener_grabs: pass | fail | n/a              # news hook / sharp claim / named scene
   15_sentence_complexity: pass | fail | n/a       # lint flags candidates
   16_fake_authority: pass | fail | n/a            # punchy GOOD; fail fake-granular + empty maxims
+  17_analytical_costume: pass | fail | n/a        # HUMANNESS: adds new info, or just renames the obvious?
+  18_barbecue_save_it: pass | fail | n/a          # HUMANNESS: sounds like talking + worth saving?
   15_sentence_complexity: pass | fail | n/a                  # NEW v0.5.4 — simple wins
   16_punchy_analyst_register: pass | fail | n/a              # NEW v0.5.4 — observational not analyst-take
 
